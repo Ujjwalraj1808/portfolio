@@ -1,0 +1,35 @@
+---
+import { hero } from "../data/profile";
+import Terminal from "./Terminal.astro";
+---
+
+<section class="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center" aria-labelledby="hero-heading">
+  <div>
+    <p class="inline-block rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
+      {hero.badge}
+    </p>
+    <h1 id="hero-heading" class="mt-5 text-4xl font-bold tracking-tight sm:text-5xl">{hero.name}</h1>
+    <p class="mt-3 text-lg font-medium">
+      {hero.title}
+      <span class="text-muted"> | </span>
+      <span class="font-mono text-base text-muted">{hero.titleTags.join(" • ")}</span>
+    </p>
+    <p class="mt-4 max-w-prose text-muted">{hero.tagline}</p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      {
+        hero.resumeUrl && (
+          <a
+            href={hero.resumeUrl}
+            class="btn-ghost"
+            {...(/^https?:\/\//.test(hero.resumeUrl) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
+            Download Resume
+          </a>
+        )
+      }
+      <a href="#contact" class="btn-ghost">Contact</a>
+    </div>
+  </div>
+  <Terminal lines={hero.terminal} />
+</section>

@@ -1,0 +1,41 @@
+# Daily rebuild so the GitHub repositories section stays fresh.
+# Written to pass WorkflowTrim S1–S8 (see README).
+name: Rebuild
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # 02:17 UTC daily
+  workflow_dispatch:
+
+concurrency: # shares the deploy group: never two deploys at once, never cancelled
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    # S5: scheduled runs do not execute in forks
+    if: github.repository == 'Ujjwalraj1808/portfolio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15 # S1
+    steps:
+      - uses: actions/checkout@v5 # S7: shallow clone
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm # S3
+
+      - run: npm ci
+
+      - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deploy to Cloudflare Pages
+        run: npx wrangler pages deploy dist --project-name=portfolio --branch=main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

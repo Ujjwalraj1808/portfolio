@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.lighthouseci/
+.wrangler/
+.dev.vars
+.env
+*.log
+.DS_Store
+
+# Local resume copy; the site links to the Google Drive resume (hero.resumeUrl)
+public/resume.pdf

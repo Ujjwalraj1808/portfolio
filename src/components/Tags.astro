@@ -1,0 +1,10 @@
+---
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+  {items.map((t) => <li class="tag">{t}</li>)}
+</ul>

@@ -1,0 +1,52 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+const links = [
+  ["#about", "about"],
+  ["#skills", "skills"],
+  ["#experience", "experience"],
+  ["#projects", "projects"],
+  ["#education", "education"],
+  ["#contact", "contact"],
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur">
+  <nav class="container-x flex h-14 items-center justify-between gap-4" aria-label="Primary">
+    <a href="/" class="font-mono text-sm font-semibold"
+      ><span class="text-accent">~</span>/ujjwal</a
+    >
+    <ul class="hidden items-center gap-5 font-mono text-sm sm:flex">
+      {
+        links.map(([href, label]) => (
+          <li>
+            <a href={href} class="text-muted hover:text-fg">
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="flex items-center gap-2">
+      <ThemeToggle />
+      <details class="relative sm:hidden">
+        <summary
+          class="btn-ghost cursor-pointer list-none px-3 py-1.5 font-mono text-xs"
+          aria-label="Open menu">menu</summary
+        >
+        <ul
+          class="absolute right-0 mt-2 w-44 rounded-md border border-border bg-surface p-2 font-mono text-sm shadow-lg"
+        >
+          {
+            links.map(([href, label]) => (
+              <li>
+                <a href={href} class="block rounded px-2 py-1.5 hover:bg-bg">
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+    </div>
+  </nav>
+</header>

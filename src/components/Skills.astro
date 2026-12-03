@@ -1,0 +1,21 @@
+---
+import { skills } from "../data/profile";
+import Section from "./Section.astro";
+---
+
+<Section id="skills" title="skills" heading="Skills">
+  <dl class="grid gap-5 sm:grid-cols-2">
+    {
+      skills.map((g) => (
+        <div class="card">
+          <dt class="font-mono text-sm text-accent">{g.group}</dt>
+          <dd class="mt-3 flex flex-wrap gap-2">
+            {g.items.map((s) => (
+              <span class="tag">{s}</span>
+            ))}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</Section>

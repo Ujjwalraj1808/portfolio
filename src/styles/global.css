@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* Theme is set by <html data-theme="dark|light">; see Base.astro. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Semantic tokens; values set per theme below. */
+  --color-bg: var(--t-bg);
+  --color-surface: var(--t-surface);
+  --color-border: var(--t-border);
+  --color-fg: var(--t-fg);
+  --color-muted: var(--t-muted);
+  --color-accent: var(--t-accent);
+  --color-accent-fg: var(--t-accent-fg);
+  --color-diff-add: var(--t-diff-add);
+}
+
+:root {
+  color-scheme: light;
+  --t-bg: #f7f9f8;
+  --t-surface: #ffffff;
+  --t-border: #d6dedb;
+  --t-fg: #121a16;
+  --t-muted: #4f5e58; /* 6.6:1 on #f7f9f8 */
+  --t-accent: #137a3d; /* 5.5:1 on #ffffff */
+  --t-accent-fg: #ffffff;
+  --t-diff-add: #e3f6ea;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --t-bg: #0b0f0d;
+  --t-surface: #111815;
+  --t-border: #233029;
+  --t-fg: #e6ebe8;
+  --t-muted: #9aaaa2; /* 7.6:1 on #0b0f0d */
+  --t-accent: #4ade80; /* 10.6:1 on #0b0f0d */
+  --t-accent-fg: #06130b;
+  --t-diff-add: #0f2a1a;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Reusable pieces */
+.container-x {
+  @apply mx-auto w-full max-w-5xl px-4 sm:px-6;
+}
+.section-title {
+  @apply font-mono text-sm text-accent;
+}
+.section-title::before {
+  content: "# ";
+}
+.section-heading {
+  @apply mt-1 text-2xl font-semibold tracking-tight sm:text-3xl;
+}
+.tag {
+  @apply inline-block rounded border border-border bg-surface px-2 py-0.5 font-mono text-xs text-fg;
+}
+.btn-primary,
+.btn-ghost {
+  @apply inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-colors;
+}
+.btn-primary {
+  @apply border-accent bg-accent text-accent-fg hover:opacity-90;
+}
+.btn-ghost {
+  @apply border-border bg-surface text-fg hover:border-accent;
+}
+.card {
+  @apply rounded-lg border border-border bg-surface p-5 sm:p-6;
+}
+.prompt::before {
+  content: "$ ";
+  color: var(--color-accent);
+}
+.cursor::after {
+  content: "▋";
+  color: var(--color-accent);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Keep `==`, `->` etc. as plain characters in YAML and terminal output. */
+pre,
+code,
+.font-mono {
+  font-variant-ligatures: none;
+}

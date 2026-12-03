@@ -1,0 +1,11 @@
+node_modules
+dist
+.astro
+.lighthouseci
+.wrangler
+.git
+.github
+docs
+*.md
+.env
+.dev.vars

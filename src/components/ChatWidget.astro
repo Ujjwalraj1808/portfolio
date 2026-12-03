@@ -1,0 +1,102 @@
+---
+import { hero } from "../data/profile";
+---
+
+<!-- Hidden until GET /api/chat reports configured: true (key + KV bound). Stays hidden in Docker, where there is no function. -->
+<div id="chat" class="fixed right-4 bottom-4 z-40 hidden flex-col items-end gap-3">
+  <section
+    id="chat-panel"
+    class="hidden w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-xl"
+    aria-labelledby="chat-title"
+  >
+    <header class="flex items-center justify-between border-b border-border px-4 py-2.5">
+      <h2 id="chat-title" class="font-mono text-sm"><span class="text-accent">?</span> Ask about {hero.name.split(" ")[0]}</h2>
+      <button id="chat-close" type="button" class="font-mono text-xs text-muted hover:text-fg" aria-label="Close chat">
+        close
+      </button>
+    </header>
+    <div id="chat-log" class="flex max-h-80 flex-col gap-3 overflow-y-auto px-4 py-3 text-sm" role="log" aria-live="polite">
+      <p class="text-muted">Answers come only from this page's content. Try: "What does WorkflowTrim's S2 repair do?"</p>
+    </div>
+    <form id="chat-form" class="flex gap-2 border-t border-border p-2">
+      <label for="chat-input" class="sr-only">Your question</label>
+      <input
+        id="chat-input"
+        type="text"
+        maxlength="500"
+        required
+        autocomplete="off"
+        placeholder="Ask a question…"
+        class="min-w-0 flex-1 rounded border border-border bg-bg px-3 py-2 text-sm"
+      />
+      <button type="submit" class="btn-primary px-3 py-2">Send</button>
+    </form>
+  </section>
+  <button id="chat-open" type="button" class="btn-primary shadow-lg" aria-expanded="false" aria-controls="chat-panel">
+    Ask about {hero.name.split(" ")[0]}
+  </button>
+</div>
+
+<script>
+  const root = document.getElementById("chat")!;
+  const panel = document.getElementById("chat-panel")!;
+  const open = document.getElementById("chat-open")!;
+  const close = document.getElementById("chat-close")!;
+  const log = document.getElementById("chat-log")!;
+  const form = document.getElementById("chat-form") as HTMLFormElement;
+  const input = document.getElementById("chat-input") as HTMLInputElement;
+  const submit = form.querySelector("button") as HTMLButtonElement;
+
+  fetch("/api/chat")
+    .then((r) => (r.ok ? r.json() : { configured: false }))
+    .then((s: { configured?: boolean }) => {
+      if (s.configured) root.classList.replace("hidden", "flex");
+    })
+    .catch(() => {});
+
+  function toggle(show: boolean) {
+    panel.classList.toggle("hidden", !show);
+    panel.classList.toggle("flex", show);
+    open.setAttribute("aria-expanded", String(show));
+    if (show) input.focus();
+    else open.focus();
+  }
+  open.addEventListener("click", () => toggle(panel.classList.contains("hidden")));
+  close.addEventListener("click", () => toggle(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.classList.contains("hidden")) toggle(false);
+  });
+
+  function add(text: string, who: "you" | "bot" | "error") {
+    const p = document.createElement("p");
+    p.className =
+      who === "you" ? "self-end rounded bg-accent/15 px-3 py-1.5" : who === "bot" ? "whitespace-pre-wrap" : "text-muted italic";
+    p.textContent = text;
+    log.appendChild(p);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const message = input.value.trim();
+    if (!message) return;
+    add(message, "you");
+    input.value = "";
+    submit.disabled = true;
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ message }),
+      });
+      const data = (await res.json()) as { reply?: string; error?: string };
+      if (res.ok && data.reply) add(data.reply, "bot");
+      else add(data.error ?? "Something went wrong.", "error");
+    } catch {
+      add("Network error. Please try again.", "error");
+    } finally {
+      submit.disabled = false;
+      input.focus();
+    }
+  });
+</script>

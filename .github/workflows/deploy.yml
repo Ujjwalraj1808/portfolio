@@ -1,0 +1,44 @@
+# Builds and deploys main to Cloudflare Pages. Written to pass WorkflowTrim S1–S8 (see README).
+name: Deploy
+
+on:
+  push:
+    branches: [main] # S6: push is limited to main; pull_request is handled by ci.yml
+    paths-ignore: # S4
+      - "docs/**"
+      - "**.md"
+  workflow_dispatch:
+
+# S2 applies only to workflows with a pull_request trigger, so this block is not
+# required by WorkflowTrim. It is here so that deploys queue instead of overlapping
+# and a running deploy is never cancelled.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15 # S1
+    steps:
+      - uses: actions/checkout@v5 # S7: shallow clone
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm # S3
+
+      - run: npm ci
+
+      - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deploy to Cloudflare Pages
+        run: npx wrangler pages deploy dist --project-name=portfolio --branch=main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

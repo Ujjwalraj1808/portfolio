@@ -1,0 +1,53 @@
+# Quality gate for pull requests. Written to pass WorkflowTrim S1–S8 (see README).
+name: CI
+
+on:
+  pull_request:
+    paths-ignore: # S4
+      - "docs/**"
+      - "**.md"
+
+concurrency: # S2: a newer push to the same PR cancels the running check
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15 # S1
+    steps:
+      - uses: actions/checkout@v5 # S7: shallow clone (default fetch-depth: 1)
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm # S3
+
+      - run: npm ci
+
+      - name: Lint (astro check, eslint, tsc for functions)
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # higher GitHub API rate limit for the repos section
+
+      - name: Link check
+        run: npm run check:links
+
+      - name: Lighthouse CI (fails if performance or accessibility < 90)
+        run: npm run lhci
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci
+          retention-days: 7 # S8

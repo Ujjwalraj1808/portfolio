@@ -1,0 +1,33 @@
+---
+import { contact } from "../data/profile";
+import Section from "./Section.astro";
+---
+
+<Section id="contact" title="contact" heading="Contact">
+  <p class="max-w-prose text-muted">
+    Open to entry-level DevOps, Cloud and MLOps roles. Email is the fastest way to reach me.
+  </p>
+  <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+    <li class="card py-4">
+      <p class="font-mono text-xs text-muted">email</p>
+      <a href={`mailto:${contact.email}`} class="mt-1 block break-all font-medium hover:text-accent">{contact.email}</a>
+    </li>
+    <li class="card py-4">
+      <p class="font-mono text-xs text-muted">linkedin</p>
+      <a href={contact.linkedin} class="mt-1 block break-all font-medium hover:text-accent" rel="me noopener">
+        {contact.linkedin.replace("https://www.", "")}
+      </a>
+    </li>
+    <li class="card py-4">
+      <p class="font-mono text-xs text-muted">github</p>
+      <a href={contact.github} class="mt-1 block break-all font-medium hover:text-accent" rel="me noopener">
+        {contact.github.replace("https://", "")}
+      </a>
+    </li>
+    <li class="card py-4">
+      <p class="font-mono text-xs text-muted">location</p>
+      <p class="mt-1 font-medium">{contact.location}</p>
+    </li>
+  </ul>
+  <a href={`mailto:${contact.email}?subject=Hello%20Ujjwal`} class="btn-primary mt-6">Send an email</a>
+</Section>

@@ -1,0 +1,8 @@
+---
+import { about } from "../data/profile";
+import Section from "./Section.astro";
+---
+
+<Section id="about" title="about" heading="About">
+  {about.paragraphs.map((p) => <p class="max-w-prose text-muted leading-relaxed">{p}</p>)}
+</Section>

@@ -1,0 +1,17 @@
+---
+import { hero, contact } from "../data/profile";
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-border">
+  <div class="container-x flex flex-col gap-2 py-8 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+    <p>© {year} {hero.name}</p>
+    <p>
+      <a href={contact.github} class="hover:text-fg" rel="me">github</a>
+      <span aria-hidden="true"> · </span>
+      <a href={contact.linkedin} class="hover:text-fg" rel="me">linkedin</a>
+      <span aria-hidden="true"> · </span>
+      <a href={`mailto:${contact.email}`} class="hover:text-fg">email</a>
+    </p>
+  </div>
+</footer>

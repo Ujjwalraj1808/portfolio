@@ -1,0 +1,73 @@
+---
+/**
+ * The full transcript is rendered statically, so the box has its final height
+ * from the first paint (no layout shift) and reduced-motion users (and users
+ * without JS) see the text immediately. With motion allowed, the script
+ * hides the lines and types them out.
+ */
+interface Props {
+  lines: { cmd: string; out: string[] }[];
+}
+const { lines } = Astro.props;
+---
+
+<div
+  id="terminal"
+  class="rounded-lg border border-border bg-surface font-mono text-[13px] leading-6 shadow-lg"
+  role="img"
+  aria-label={`Terminal showing ${lines.map((l) => l.cmd).join(", ")}`}
+>
+  <div class="flex items-center gap-1.5 border-b border-border px-4 py-2.5" aria-hidden="true">
+    <span class="h-2.5 w-2.5 rounded-full bg-border"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-border"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-border"></span>
+    <span class="ml-2 text-xs text-muted">ujjwal@portfolio: ~</span>
+  </div>
+  <div class="p-4 break-words" data-rows>{lines.map((l) => (
+      <>
+        <span class="prompt block" data-cmd>{l.cmd}</span>
+        {l.out.map((o) => (
+          <span class="block text-muted" data-out>{o}</span>
+        ))}
+      </>
+    ))}<span class="prompt block" data-final aria-hidden="true"></span></div>
+</div>
+
+<script>
+  const box = document.getElementById("terminal")!;
+  const rows = Array.from(box.querySelectorAll<HTMLElement>("[data-cmd],[data-out],[data-final]"));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!reduce) {
+    const texts = rows.map((r) => r.textContent ?? "");
+    const pre = box.querySelector<HTMLElement>("[data-rows]")!;
+    pre.style.minHeight = `${pre.offsetHeight}px`; // keep the final height while typing
+    rows.forEach((r) => {
+      r.textContent = "";
+      r.style.visibility = "hidden";
+    });
+    const wait = (ms: number) => new Promise((res) => setTimeout(res, ms));
+    (async () => {
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i]!;
+        row.style.visibility = "";
+        if (row.hasAttribute("data-cmd")) {
+          row.classList.add("cursor");
+          for (const ch of texts[i]!) {
+            row.textContent += ch;
+            await wait(38);
+          }
+          await wait(250);
+          row.classList.remove("cursor");
+        } else if (row.hasAttribute("data-out")) {
+          row.textContent = texts[i]!;
+          await wait(120);
+        } else {
+          row.classList.add("cursor");
+        }
+      }
+    })();
+  } else {
+    rows[rows.length - 1]!.classList.add("cursor");
+  }
+</script>

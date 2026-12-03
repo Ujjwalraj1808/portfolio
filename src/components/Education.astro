@@ -1,0 +1,38 @@
+---
+import { education, certifications } from "../data/profile";
+import Section from "./Section.astro";
+---
+
+<Section id="education" title="education" heading="Education & Certifications">
+  <div class="grid gap-5 sm:grid-cols-2">
+    {
+      education.map((e) => (
+        <div class="card">
+          <h3 class="font-semibold">{e.degree}</h3>
+          <p class="text-muted">{e.school}</p>
+          <p class="mt-1 font-mono text-xs text-muted">{e.period}</p>
+          {e.note && <p class="mt-2 text-sm text-muted">{e.note}</p>}
+        </div>
+      ))
+    }
+  </div>
+
+  <h3 class="mt-10 font-mono text-sm text-accent">certifications</h3>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      certifications.map((c) => (
+        <li class="card flex items-start justify-between gap-3 py-4">
+          <div>
+            <p class="font-medium">{c.name}</p>
+            <p class="text-sm text-muted">{c.issuer}</p>
+          </div>
+          {c.url && (
+            <a href={c.url} class="btn-ghost shrink-0 px-3 py-1 text-xs" rel="noopener">
+              Certificate
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</Section>
