@@ -13,7 +13,7 @@ export const site = {
   url: "https://ujjwalraj.in",
   title: "Ujjwal Raj | DevOps & Cloud Engineer",
   description:
-    "Ujjwal Raj — entry-level DevOps & Cloud Engineer. CI/CD, Docker, AWS, GitHub Actions. MCA student researching resource waste in GitHub Actions workflows.",
+    "Ujjwal Raj — entry-level DevOps & Cloud Engineer. CI/CD, Docker, Kubernetes, Terraform, AWS, GitHub Actions. MCA student researcher studying resource waste in GitHub Actions workflows.",
   githubUser: "Ujjwalraj1808",
   /** Owner/repo of this portfolio, used by the GitHub section link and the README. Fill it in. */
   portfolioRepo: "Ujjwalraj1808/portfolio",
@@ -22,9 +22,9 @@ export const site = {
 export const hero = {
   name: "Ujjwal Raj",
   title: "DevOps & Cloud Engineer",
-  titleTags: ["CI/CD", "Docker", "AWS", "GitHub Actions"],
+  titleTags: ["CI/CD", "Docker", "Kubernetes", "Terraform", "AWS", "GitHub Actions"],
   tagline:
-    "MCA student building and automating reliable CI/CD pipelines, and researching resource waste in GitHub Actions workflows.",
+    "MCA student building reliable CI/CD pipelines, Kubernetes and Terraform deployments, and researching resource waste in GitHub Actions workflows.",
   badge: "Open to entry-level DevOps, Cloud, MLOps roles",
   resumeUrl: "https://drive.google.com/file/d/1ytOFP7uPAVB6d_mloljfhfwobm6vHAl6/view?usp=sharing",
   /** Lines the hero terminal types. `cmd` is typed, `out` lines appear after it. */
@@ -32,15 +32,15 @@ export const hero = {
     { cmd: "whoami", out: ["ujjwal — DevOps & Cloud Engineer, Noida, India"] },
     {
       cmd: "cat skills.txt",
-      out: ["Linux · Git · GitHub Actions · Docker · AWS · Python · Bash"],
+      out: ["Linux · Git · GitHub Actions · Docker · Kubernetes · Terraform · AWS · Python"],
     },
     {
       cmd: "git log --oneline",
-      // Real commits from github.com/Ujjwalraj1808 (workflowtrim, AI-Weather-Forecast-App)
+      // Real commits from github.com/Ujjwalraj1808 (AI-Weather-Forecast-App, workflowtrim)
       out: [
+        "0fe92ae Record the AWS Terraform apply and default to t3.micro",
+        "b933a08 Add Helm chart, kind e2e deploy test and AWS Terraform",
         "671a874 Repair v0.9 and PR study script",
-        "912215a Harden CI: pin actions to SHAs, pip-audit, Trivy scan, Dependabot",
-        "0f63aee Real rain model, one WeatherAPI call per search, caching and rate limit",
       ],
     },
   ],
@@ -48,7 +48,7 @@ export const hero = {
 
 export const about = {
   paragraphs: [
-    "MCA student at Galgotias University (2025–2027) with hands-on experience in DevOps, cloud technologies, CI/CD automation, and AI/ML. Skilled in Linux, Git, GitHub Actions, Docker, AWS, and Python, with practical exposure to machine learning workflows through the Google AI-ML Virtual Internship. Based in Noida, India.",
+    "MCA student at Galgotias University (2025–2027) and student researcher in CI/CD and DevOps. I build GitHub Actions pipelines (lint → test → Docker build → Trivy scan → GHCR → deploy), containerise services with multi-stage non-root Docker images, deploy them to Kubernetes with Helm, and provision AWS with Terraform. I wrote WorkflowTrim, an open-source tool archived on Zenodo that finds and safely repairs wasted compute in GitHub Actions workflows, and DevOps Copilot, a RAG assistant over DevOps documentation. I also completed the Google AI-ML Virtual Internship. Based in Noida, India.",
   ],
 };
 
@@ -62,30 +62,56 @@ export const skills: { group: string; items: string[] }[] = [
       "GitHub Actions",
       "CI/CD",
       "Docker",
+      "Docker Compose",
+      "Kubernetes",
+      "Helm",
+      "Terraform (IaC)",
+      "AWS (EC2, VPC, IAM)",
+      "Cloudflare Pages/Workers",
+      "GHCR",
+      "Render",
       "Bash/Shell Scripting",
-      "AWS",
-      "Cloud Computing",
     ],
   },
-  { group: "Programming", items: ["Python", "Java", "C", "C++", "SQL"] },
+  {
+    group: "Monitoring & Security",
+    items: ["Prometheus metrics", "Health checks", "Rate limiting", "Trivy", "pip-audit", "Dependabot", "actionlint"],
+  },
+  { group: "Programming", items: ["Python", "TypeScript/JavaScript", "Java", "C", "C++", "SQL", "YAML"] },
   {
     group: "AI/ML",
     items: [
       "Machine Learning",
-      "TensorFlow",
       "Scikit-learn",
+      "TensorFlow",
       "Pandas",
       "NumPy",
-      "LLM Integration",
-      "Prompt Engineering",
-      "REST API Integration",
+      "RAG (ChromaDB, BM25)",
+      "Gemini API",
+      "Groq",
+      "Ollama",
     ],
   },
-  { group: "Tools", items: ["VS Code", "IntelliJ IDEA", "Microsoft Excel"] },
+  {
+    group: "Frameworks & Tools",
+    items: ["FastAPI", "Streamlit", "Astro", "Tailwind CSS", "pytest", "ruff", "mypy", "uv", "GitHub REST API", "VS Code"],
+  },
   { group: "Core CS", items: ["Data Structures & Algorithms", "OOP", "Problem Solving"] },
 ];
 
 export const experience = [
+  {
+    role: "Student Researcher (CI/CD and DevOps)",
+    org: "Galgotias University, Greater Noida",
+    period: "Sep 2026 – Present",
+    bullets: [
+      "Research on resource waste in GitHub Actions CI/CD workflows, with co-authors at Galgotias University.",
+      "Built WorkflowTrim, the open-source tool behind the study (releases archived on Zenodo, DOI 10.5281/zenodo.23417009).",
+      "Designed a catalogue of 8 resource-waste smells and automatic repairs for 6, each kept only if it passes 6 automatic safety checks.",
+      "Collected and analysed 817 open-source repositories (8,945 workflow files): 99.8% had at least one smell; precision 0.80 / recall 0.99 against two human annotators.",
+      "Measured savings from real GitHub REST API job history: history-based timeouts + PR-run cancellation would have saved 1.12% of the job minutes of 20 repositories.",
+    ],
+  },
   {
     role: "Google AI-ML Virtual Intern",
     org: "AICTE – EduSkills Virtual Internship Program",
@@ -104,10 +130,10 @@ export const experience = [
 
 export const workflowtrim = {
   name: "WorkflowTrim",
-  subtitle: "MCA Research Project · 2026 – Present",
-  status: "v1.1 (paper results from v1.0)",
-  doi: "10.5281/zenodo.23417010",
-  doiUrl: "https://doi.org/10.5281/zenodo.23417010",
+  subtitle: "Research project, Galgotias University · 2026 – Present",
+  status: "Latest release v1.2 (paper results from v1.0); current code: repair v0.12",
+  doi: "10.5281/zenodo.23417009",
+  doiUrl: "https://doi.org/10.5281/zenodo.23417009",
   license: "MIT",
   repoUrl: "https://github.com/Ujjwalraj1808/workflowtrim",
   summary: "Automated detection and repair of resource-waste smells in GitHub Actions workflows.",
@@ -117,14 +143,15 @@ export const workflowtrim = {
     "Detects 8 smells (S1–S8): missing job timeout, no PR run cancellation, missing dependency cache, no path filtering, unguarded scheduled runs on forks, duplicate push/pull_request triggers, unnecessary full clone, over-long artifact retention.",
     "Auto-repairs 6 (S1, S2, S3, S5, S6, S8). S4 and S7 are detect-only.",
     "Deterministic round-trip YAML repair: comments and formatting preserved, minimal diff.",
-    "Safety checks: repaired YAML parses, smell removed, jobs/steps unchanged, no new actionlint error. The study additionally checks idempotence and that no new smell is introduced.",
+    "6 automatic safety checks per repaired file: YAML parses, smell removed, jobs/steps unchanged, no new actionlint error, idempotent, no new smell. A repair that cannot be proven safe is skipped.",
     "S1 timeout derived from run history: max(10, ceil(1.5 × P95 of successful jobs)), requires at least 20 jobs.",
     "S2 concurrency cancels only pull_request runs.",
     "S3 cache input chosen from the install command (npm ci → npm, pip -r file → pip, etc.); skipped when unsafe.",
-    "Study: 817 repositories, 8,945 workflow files. 99.8% of repositories had at least one smell. Detector precision 0.80, recall 0.99. 18,830 repairs; 7,628 of 7,629 files passed all checks. Manual review: 100 of 120 repairs correct (83.3%). On the run history of 20 repositories, S1+S2 repairs would save 1.12% of job minutes.",
-    "73 tests passing (pytest).",
+    "Study (paper results, v1.0): 817 repositories, 8,945 workflow files. 99.8% of repositories had at least one smell. Detector precision 0.80, recall 0.99 against two human annotators. Manual review: 100 of 120 repairs correct (83.3%). On the run history of 20 repositories, S1+S2 repairs would save 1.12% of job minutes.",
+    "Latest code (repair v0.12): 18,002 repairs on a 9,128-file snapshot; all 7,609 fully repaired files pass every automatic check.",
+    "207 tests passing (pytest); CLI with JSON output and diffs, and a Streamlit web UI.",
   ],
-  tags: ["Python", "GitHub Actions", "CI/CD", "YAML", "GitHub REST API", "actionlint", "pytest"],
+  tags: ["Python", "GitHub Actions", "CI/CD", "YAML", "ruamel.yaml", "GitHub REST API", "actionlint", "Streamlit", "pytest"],
   /** The first four smells, as shown in the card's table. */
   smellTable: [
     { id: "S1", smell: "Missing job timeout", repair: "add timeout-minutes from run history" },
@@ -173,12 +200,31 @@ export const weatherApp = {
   name: "AI Weather Forecast App",
   repoUrl: "https://github.com/Ujjwalraj1808/AI-Weather-Forecast-App",
   /** Shown as a "Live" button only when non-empty. */
-  liveUrl: "",
+  liveUrl: "https://ai-weather-forecast-app.onrender.com",
   description:
-    "Containerised FastAPI weather web app with an ML rain-prediction model (Scikit-learn random forest, Pandas) trained at image build time, live data from the WeatherAPI.com REST API, CI/CD with GitHub Actions that lints, tests, builds and scans a Docker image, pushes it to GHCR, and deploys to Render.",
-  tags: ["Python", "FastAPI", "Scikit-learn", "Docker", "GitHub Actions", "GHCR", "Render"],
+    "FastAPI weather service with a scikit-learn rain model (2 years of hourly data for 12 cities, held-out ROC AUC 0.81) behind a quality gate, live data from WeatherAPI.com, TTL cache, per-IP rate limit, /health and Prometheus /metrics, and 102 offline tests. GitHub Actions lints, tests, builds a multi-stage non-root Docker image, scans it with Trivy, pushes it to GHCR and deploys to Render; a weekly workflow retrains the model.",
+  /** Extra lines shown as a list under the description. */
+  highlights: [
+    "Kubernetes: Helm chart (readiness/liveness probes, resource limits, HPA, non-root read-only pod) installed on a kind cluster by a CI e2e job that must pass before the Render deploy.",
+    "Terraform for AWS EC2 (VPC, port 80 only, no SSH, IAM + SSM for the API key, IMDSv2, encrypted disk). Applied on AWS: 13 resources in 36 s, app healthy 138 s after apply, then destroyed.",
+  ],
+  tags: ["Python", "FastAPI", "Scikit-learn", "Docker", "Kubernetes", "Helm", "Terraform", "AWS", "GitHub Actions", "GHCR", "Render"],
   /** Stages of .github/workflows/ci.yml in that repo, in order. */
-  pipeline: ["push", "lint", "test", "docker build + Trivy", "GHCR", "Render"],
+  pipeline: ["push", "lint", "test", "docker build + Trivy", "GHCR", "kind + Helm e2e", "Render"],
+};
+
+export const devopsCopilot = {
+  name: "DevOps Copilot",
+  repoUrl: "https://github.com/Ujjwalraj1808/devops-copilot",
+  description:
+    "AI assistant over the official GitHub Actions, Docker and AWS documentation that answers with verified citations and also reviews your CI workflows.",
+  highlights: [
+    "Hybrid RAG (Gemini embeddings + BM25, Reciprocal Rank Fusion) over 552 official doc pages (2,100 indexed chunks); every [n] citation is checked and out-of-corpus questions are refused.",
+    "Paste a workflow: actionlint + WorkflowTrim find the issues and it returns a repair diff with an explanation.",
+    "Gemini → Groq → Ollama failover that switches only before the first token: answer time while Gemini was failing fell from 176 s to 4 s.",
+    "CI: ruff, mypy, actionlint → pytest (256 tests, 87.8% coverage) → pip-audit → Docker build + smoke test → Trivy; non-root image 880 → 638 MB with 0 fixable HIGH/CRITICAL CVEs.",
+  ],
+  tags: ["Python", "FastAPI", "RAG", "Gemini", "Groq", "Ollama", "ChromaDB", "Docker", "GitHub Actions", "Trivy"],
 };
 
 export const portfolioProject = {
@@ -186,8 +232,8 @@ export const portfolioProject = {
   /** Fill in once the repo exists; the Repo button is hidden while empty. */
   repoUrl: "https://github.com/Ujjwalraj1808/portfolio",
   description:
-    "This site. Astro site, containerized with Docker, deployed through a GitHub Actions pipeline with Lighthouse quality gates, and workflows written to pass my own WorkflowTrim checks with 0 findings.",
-  tags: ["Astro", "Tailwind", "Docker", "GitHub Actions", "Cloudflare Pages"],
+    "This site. Astro + Tailwind on Cloudflare Pages with 3 GitHub Actions workflows (PR checks, deploy, daily rebuild) gated by lint, link-check and Lighthouse CI; a serverless Gemini assistant on Pages Functions with Workers KV rate limiting; its workflows pass my own WorkflowTrim checks with 0 findings.",
+  tags: ["Astro", "Tailwind", "Cloudflare Pages", "Workers KV", "Gemini API", "GitHub Actions", "Docker"],
 };
 
 export const chatbotProject = {
@@ -225,7 +271,7 @@ export const certifications: { name: string; issuer: string; url: string }[] = [
 
 export const contact = {
   email: "ujjwal.raj0203@gmail.com",
-  linkedin: "https://www.linkedin.com/in/ujjwal-raj-2569a9228",
+  linkedin: "https://www.linkedin.com/in/ujjwalraj18",
   github: "https://github.com/Ujjwalraj1808",
   location: "Noida, India",
 };

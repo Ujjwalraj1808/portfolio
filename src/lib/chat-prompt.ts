@@ -10,6 +10,7 @@ import {
   experience,
   workflowtrim,
   weatherApp,
+  devopsCopilot,
   portfolioProject,
   chatbotProject,
   education,
@@ -23,9 +24,14 @@ export function buildSystemPrompt(): string {
       (workflowtrim.keyFinding ? `Key finding: ${workflowtrim.keyFinding}\n` : "") +
       workflowtrim.bullets.map((b) => `- ${b}`).join("\n") +
       `\nTechnologies: ${workflowtrim.tags.join(", ")}`,
-    `### ${weatherApp.name}\n${weatherApp.description}\nPipeline: ${weatherApp.pipeline.join(" → ")}\nRepo: ${weatherApp.repoUrl}` +
+    `### ${weatherApp.name}\n${weatherApp.description}\n` +
+      weatherApp.highlights.map((h) => `- ${h}`).join("\n") +
+      `\nPipeline: ${weatherApp.pipeline.join(" → ")}\nRepo: ${weatherApp.repoUrl}` +
       (weatherApp.liveUrl ? `\nLive: ${weatherApp.liveUrl}` : "") +
       `\nTechnologies: ${weatherApp.tags.join(", ")}`,
+    `### ${devopsCopilot.name}\n${devopsCopilot.description}\n` +
+      devopsCopilot.highlights.map((h) => `- ${h}`).join("\n") +
+      `\nRepo: ${devopsCopilot.repoUrl}\nTechnologies: ${devopsCopilot.tags.join(", ")}`,
     `### ${portfolioProject.name}\n${portfolioProject.description}` +
       (portfolioProject.repoUrl ? `\nRepo: ${portfolioProject.repoUrl}` : "") +
       `\nTechnologies: ${portfolioProject.tags.join(", ")}`,
