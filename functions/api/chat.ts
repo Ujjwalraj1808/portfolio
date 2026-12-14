@@ -14,7 +14,10 @@ interface Env {
   RATE_LIMIT?: KVNamespace;
 }
 
-const MODEL = "gemini-3.8-flash";
+// Tried in order; the next one is used when a model answers 429 (quota) or 5xx (overloaded).
+// Free-tier quota is per model per day: Flash-Lite allows 500 requests, Flash only 20
+// (AI Studio rate-limit page, 2026-12-08), so the Lite models go first.
+const MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash"];
 const MAX_INPUT_CHARS = 500;
 const LIMIT_PER_MINUTE = 10;
 const SYSTEM_PROMPT = buildSystemPrompt();
@@ -55,29 +58,35 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return json({ error: "rate limit: too many requests at once" }, 429, { "retry-after": "1" });
   }
 
-  let res: Response;
-  try {
-    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents: [{ role: "user", parts: [{ text: message }] }],
-        generationConfig: { temperature: 0.2, maxOutputTokens: 400 },
-      }),
-    });
-  } catch (err) {
-    console.error(`gemini request failed: ${(err as Error).message}`);
-    return json({ error: "assistant unavailable" }, 502);
+  const body = JSON.stringify({
+    system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+    contents: [{ role: "user", parts: [{ text: message }] }],
+    generationConfig: { temperature: 0.2, maxOutputTokens: 400 },
+  });
+  for (const model of MODELS) {
+    let res: Response;
+    try {
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+        body,
+      });
+    } catch (err) {
+      console.error(`${model} request failed: ${(err as Error).message}`);
+      continue;
+    }
+    if (!res.ok) {
+      console.error(`${model} ${res.status}: ${(await res.text()).slice(0, 500)}`);
+      if (res.status === 429 || res.status >= 500) continue;
+      break; // 400/401/403/404: the next model would fail the same way (bad key or request)
+    }
+    const data = (await res.json()) as {
+      candidates?: { content?: { parts?: { text?: string }[] } }[];
+    };
+    const reply = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("").trim();
+    if (reply) return json({ reply });
+    console.error(`${model} returned no answer`);
   }
-  if (!res.ok) {
-    console.error(`gemini ${res.status}: ${(await res.text()).slice(0, 500)}`);
-    return json({ error: "assistant unavailable" }, 502);
-  }
-  const data = (await res.json()) as {
-    candidates?: { content?: { parts?: { text?: string }[] } }[];
-  };
-  const reply = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("").trim();
-  if (!reply) return json({ error: "assistant returned no answer" }, 502);
-  return json({ reply });
+  // 503, not 502: Cloudflare replaces a 502 body with its own plain-text page, which the widget cannot read.
+  return json({ error: "The assistant is busy right now. Please try again in a minute." }, 503, { "retry-after": "60" });
 };

@@ -89,7 +89,7 @@ import { hero } from "../data/profile";
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ message }),
       });
-      const data = (await res.json()) as { reply?: string; error?: string };
+      const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string };
       if (res.ok && data.reply) add(data.reply, "bot");
       else add(data.error ?? "Something went wrong.", "error");
     } catch {
