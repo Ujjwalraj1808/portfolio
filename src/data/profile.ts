@@ -217,9 +217,9 @@ export const devopsCopilot = {
   name: "DevOps Copilot",
   repoUrl: "https://github.com/Ujjwalraj1808/devops-copilot",
   description:
-    "AI assistant over the official GitHub Actions, Docker and AWS documentation that answers with verified citations and also reviews your CI workflows.",
+    "AI assistant over the official GitHub Actions and Docker documentation that answers with verified citations and also reviews your CI workflows.",
   highlights: [
-    "Hybrid RAG (Gemini embeddings + BM25, Reciprocal Rank Fusion) over 552 official doc pages (2,100 indexed chunks); every [n] citation is checked and out-of-corpus questions are refused.",
+    "Hybrid RAG (Gemini embeddings + BM25, Reciprocal Rank Fusion) over 2,100 chunks from 479 official doc pages; every [n] citation is checked and out-of-corpus questions are refused.",
     "Paste a workflow: actionlint + WorkflowTrim find the issues and it returns a repair diff with an explanation.",
     "Gemini → Groq → Ollama failover that switches only before the first token: answer time while Gemini was failing fell from 176 s to 4 s.",
     "CI: ruff, mypy, actionlint → pytest (256 tests, 87.8% coverage) → pip-audit → Docker build + smoke test → Trivy; non-root image 880 → 638 MB with 0 fixable HIGH/CRITICAL CVEs.",
