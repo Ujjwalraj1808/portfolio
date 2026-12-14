@@ -202,7 +202,7 @@ export const weatherApp = {
   /** Shown as a "Live" button only when non-empty. */
   liveUrl: "https://ai-weather-forecast-app.onrender.com",
   description:
-    "FastAPI weather service with a scikit-learn rain model (2 years of hourly data for 12 cities, held-out ROC AUC 0.81) behind a quality gate, live data from WeatherAPI.com, TTL cache, per-IP rate limit, /health and Prometheus /metrics, and 102 offline tests. GitHub Actions lints, tests, builds a multi-stage non-root Docker image, scans it with Trivy, pushes it to GHCR and deploys to Render; a weekly workflow retrains the model.",
+    "FastAPI weather service with a scikit-learn rain model (2 years of hourly data for 12 cities, held-out ROC AUC 0.81) behind a quality gate, live data from WeatherAPI.com, TTL cache, per-IP rate limit, /health and Prometheus /metrics, and 105 offline tests. GitHub Actions lints, tests, builds a multi-stage non-root Docker image, scans it with Trivy, pushes it to GHCR and deploys to Render; a weekly workflow retrains the model.",
   /** Extra lines shown as a list under the description. */
   highlights: [
     "Kubernetes: Helm chart (readiness/liveness probes, resource limits, HPA, non-root read-only pod) installed on a kind cluster by a CI e2e job that must pass before the Render deploy.",
