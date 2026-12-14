@@ -222,7 +222,7 @@ export const devopsCopilot = {
     "Hybrid RAG (Gemini embeddings + BM25, Reciprocal Rank Fusion) over 2,100 chunks from 479 official doc pages; every [n] citation is checked and out-of-corpus questions are refused.",
     "Paste a workflow: actionlint + WorkflowTrim find the issues and it returns a repair diff with an explanation.",
     "Gemini → Groq → Ollama failover that switches only before the first token: answer time while Gemini was failing fell from 176 s to 4 s.",
-    "CI: ruff, mypy, actionlint → pytest (256 tests, 87.8% coverage) → pip-audit → Docker build + smoke test → Trivy; non-root image 880 → 638 MB with 0 fixable HIGH/CRITICAL CVEs.",
+    "CI: ruff, mypy, actionlint → pytest (259 tests, 87.8% coverage) → pip-audit → Docker build + smoke test → Trivy; non-root image 880 → 638 MB with 0 fixable HIGH/CRITICAL CVEs.",
   ],
   tags: ["Python", "FastAPI", "RAG", "Gemini", "Groq", "Ollama", "ChromaDB", "Docker", "GitHub Actions", "Trivy"],
 };
