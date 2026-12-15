@@ -26,7 +26,7 @@ export const hero = {
   tagline:
     "MCA student building reliable CI/CD pipelines, Kubernetes and Terraform deployments, and researching resource waste in GitHub Actions workflows.",
   badge: "Open to entry-level DevOps, Cloud, MLOps roles",
-  resumeUrl: "https://drive.google.com/file/d/1ytOFP7uPAVB6d_mloljfhfwobm6vHAl6/view?usp=sharing",
+  resumeUrl: "https://drive.google.com/file/d/1n7IozFqgL4wIkkC5mnZb0XjUCGgwQuX6/view?usp=sharing",
   /** Lines the hero terminal types. `cmd` is typed, `out` lines appear after it. */
   terminal: [
     { cmd: "whoami", out: ["ujjwal — DevOps & Cloud Engineer, Noida, India"] },
