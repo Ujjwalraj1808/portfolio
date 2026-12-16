@@ -150,7 +150,7 @@ export const workflowtrim = {
     "Study (paper results, v1.0): 817 repositories, 8,945 workflow files. 99.8% of repositories had at least one smell. Detector precision 0.80, recall 0.99 against two human annotators. Manual review: 100 of 120 repairs correct (83.3%). On the run history of 20 repositories, S1+S2 repairs would save 1.12% of job minutes.",
     "Latest code (repair v0.12): 18,002 repairs on a 9,128-file snapshot; all 7,609 fully repaired files pass every automatic check.",
     "207 tests passing on the released code (pytest); CLI with JSON output and diffs, and a Streamlit web UI with a live demo at workflowtrim.streamlit.app.",
-    "In development (v1.4, public dev branch): Docker image, GitHub Action, pre-commit hook, SARIF output for GitHub code scanning, draft pull requests with checked fixes, security rules, and experimental GitLab CI and Jenkins support; 352 tests, 95% coverage.",
+    "In development (v1.4, public dev branch): Docker image, GitHub Action, pre-commit hook, SARIF output for GitHub code scanning, draft pull requests with checked fixes, security rules, and experimental GitLab CI and Jenkins support; 364 tests, 95% coverage, CI on Python 3.10–3.13 and Windows.",
   ],
   tags: ["Python", "GitHub Actions", "CI/CD", "YAML", "ruamel.yaml", "GitHub REST API", "actionlint", "Streamlit", "pytest"],
   /** The first four smells, as shown in the card's table. */
