@@ -233,7 +233,7 @@ export const portfolioProject = {
   /** Fill in once the repo exists; the Repo button is hidden while empty. */
   repoUrl: "https://github.com/Ujjwalraj1808/portfolio",
   description:
-    "This site. Astro + Tailwind on Cloudflare Pages with 3 GitHub Actions workflows (PR checks, deploy, daily rebuild) gated by lint, link-check and Lighthouse CI; a serverless Gemini assistant on Pages Functions with Workers KV rate limiting; its workflows pass my own WorkflowTrim checks with 0 findings.",
+    "This site. Astro + Tailwind on Cloudflare Pages with 4 GitHub Actions workflows (PR checks, deploy, daily rebuild, WorkflowTrim check) gated by lint, link-check and Lighthouse CI; a serverless Gemini assistant on Pages Functions with Workers KV rate limiting; its workflows pass my own WorkflowTrim checks with 0 findings.",
   tags: ["Astro", "Tailwind", "Cloudflare Pages", "Workers KV", "Gemini API", "GitHub Actions", "Docker"],
 };
 
