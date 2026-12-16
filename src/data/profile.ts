@@ -32,14 +32,14 @@ export const hero = {
     { cmd: "whoami", out: ["ujjwal — DevOps & Cloud Engineer, Noida, India"] },
     {
       cmd: "cat skills.txt",
-      out: ["Linux · Git · GitHub Actions · Docker · Kubernetes · Terraform · AWS · Python"],
+      out: ["Linux · Git · GitHub Actions · Docker · Kubernetes · Argo CD · Terraform · AWS · Python"],
     },
     {
       cmd: "git log --oneline",
       // Real commits from github.com/Ujjwalraj1808 (AI-Weather-Forecast-App, workflowtrim)
       out: [
-        "0fe92ae Record the AWS Terraform apply and default to t3.micro",
-        "b933a08 Add Helm chart, kind e2e deploy test and AWS Terraform",
+        "ed2f91d Add an Argo CD Application and a GitOps drill with rollback",
+        "58f978a Store Terraform state in S3 and plan from CI with GitHub OIDC",
         "671a874 Repair v0.9 and PR study script",
       ],
     },
@@ -48,7 +48,7 @@ export const hero = {
 
 export const about = {
   paragraphs: [
-    "MCA student at Galgotias University (2025–2027) and student researcher in CI/CD and DevOps. I build GitHub Actions pipelines (lint → test → Docker build → Trivy scan → GHCR → deploy), containerise services with multi-stage non-root Docker images, deploy them to Kubernetes with Helm, and provision AWS with Terraform. I wrote WorkflowTrim, an open-source tool archived on Zenodo that finds and safely repairs wasted compute in GitHub Actions workflows, and DevOps Copilot, a RAG assistant over DevOps documentation. I also completed the Google AI-ML Virtual Internship. Based in Noida, India.",
+    "MCA student at Galgotias University (2025–2027) and student researcher in CI/CD and DevOps. I build GitHub Actions pipelines (lint → test → Docker build → Trivy scan → GHCR → deploy), containerise services with multi-stage non-root Docker images, deploy them to Kubernetes with Helm and Argo CD, provision AWS with Terraform, and monitor services with Prometheus and Grafana. I wrote WorkflowTrim, an open-source tool archived on Zenodo that finds and safely repairs wasted compute in GitHub Actions workflows, and DevOps Copilot, a RAG assistant over DevOps documentation. I also completed the Google AI-ML Virtual Internship. Based in Noida, India.",
   ],
 };
 
@@ -65,8 +65,9 @@ export const skills: { group: string; items: string[] }[] = [
       "Docker Compose",
       "Kubernetes",
       "Helm",
+      "Argo CD (GitOps)",
       "Terraform (IaC)",
-      "AWS (EC2, VPC, IAM)",
+      "AWS (EC2, VPC, IAM, S3)",
       "Cloudflare Pages/Workers",
       "GHCR",
       "Render",
@@ -75,7 +76,7 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Monitoring & Security",
-    items: ["Prometheus metrics", "Health checks", "Rate limiting", "Trivy", "pip-audit", "Dependabot", "actionlint"],
+    items: ["Prometheus", "Alertmanager", "Grafana", "k6 load testing", "Health checks", "Rate limiting", "Trivy", "pip-audit", "Dependabot", "actionlint"],
   },
   { group: "Programming", items: ["Python", "TypeScript/JavaScript", "Java", "C", "C++", "SQL", "YAML"] },
   {
@@ -208,8 +209,11 @@ export const weatherApp = {
   highlights: [
     "Kubernetes: Helm chart (readiness/liveness probes, resource limits, HPA, non-root read-only pod) installed on a kind cluster by a CI e2e job that must pass before the Render deploy.",
     "Terraform for AWS EC2 (VPC, port 80 only, no SSH, IAM + SSM for the API key, IMDSv2, encrypted disk). Applied on AWS: 13 resources in 36 s, app healthy 138 s after apply, then destroyed.",
+    "Terraform state in S3 with locking; GitHub Actions runs terraform plan through OIDC with no stored AWS keys (read-only role).",
+    "GitOps with Argo CD on kind: in a drill, a manual change was undone in 4 s and a broken release was rolled back by git revert in 41 s.",
+    "Prometheus alerts with Alertmanager and a Grafana dashboard, tested in a failure drill. Under a k6 load test the HPA scaled from 1 to 3 pods and median latency fell from 2.91 s to 0.42 s (one run each on a laptop; the 1 s p95 target was not met).",
   ],
-  tags: ["Python", "FastAPI", "Scikit-learn", "Docker", "Kubernetes", "Helm", "Terraform", "AWS", "GitHub Actions", "GHCR", "Render"],
+  tags: ["Python", "FastAPI", "Scikit-learn", "Docker", "Kubernetes", "Helm", "Argo CD", "Terraform", "AWS", "Prometheus", "Grafana", "k6", "GitHub Actions", "GHCR", "Render"],
   /** Stages of .github/workflows/ci.yml in that repo, in order. */
   pipeline: ["push", "lint", "test", "docker build + Trivy", "GHCR", "kind + Helm e2e", "Render"],
 };
@@ -256,9 +260,9 @@ export const education = [
   },
   {
     degree: "Bachelor of Computer Applications (BCA)",
-    school: "Chitkara University, Chandigarh",
-    period: "2024",
-    note: "",
+    school: "Chitkara University, Rajpura",
+    period: "2021 – 2024",
+    note: "CGPA 8.4",
   },
 ];
 
