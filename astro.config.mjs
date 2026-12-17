@@ -8,6 +8,8 @@ export default defineConfig({
   site: site.url,
   output: "static",
   trailingSlash: "never",
+  // projects/x.html is served at /projects/x, with no redirect to a trailing slash.
+  build: { format: "file" },
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });

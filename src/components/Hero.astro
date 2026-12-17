@@ -1,21 +1,16 @@
 ---
-import { hero } from "../data/profile";
-import Terminal from "./Terminal.astro";
+import { hero, workflowtrim as wt } from "../data/profile";
+import Metrics from "./Metrics.astro";
 ---
 
-<section class="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center" aria-labelledby="hero-heading">
-  <div>
-    <p class="inline-block rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
-      {hero.badge}
-    </p>
-    <h1 id="hero-heading" class="mt-5 text-4xl font-bold tracking-tight sm:text-5xl">{hero.name}</h1>
-    <p class="mt-3 text-lg font-medium">
-      {hero.title}
-      <span class="text-muted"> | </span>
-      <span class="font-mono text-base text-muted">{hero.titleTags.join(" • ")}</span>
-    </p>
+<section class="grid gap-8 py-8 sm:py-12 lg:grid-cols-[1.15fr_1fr] lg:items-center" aria-labelledby="hero-heading">
+  <div class="min-w-0">
+    <p class="inline-block rounded-2xl bg-chip px-3 py-1.5 text-sm font-semibold text-accent">{hero.badge}</p>
+    <h1 id="hero-heading" class="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">{hero.name}</h1>
+    <p class="mt-2 text-xl font-semibold">{hero.title}</p>
+    <p class="mt-1 text-sm font-semibold text-accent">{hero.titleTags.join(" · ")}</p>
     <p class="mt-4 max-w-prose text-muted">{hero.tagline}</p>
-    <div class="mt-7 flex flex-wrap gap-3">
+    <div class="mt-6 flex flex-wrap gap-3">
       <a href="#projects" class="btn-primary">View Projects</a>
       {
         hero.resumeUrl && (
@@ -31,5 +26,16 @@ import Terminal from "./Terminal.astro";
       <a href="#contact" class="btn-ghost">Contact</a>
     </div>
   </div>
-  <Terminal lines={hero.terminal} />
+
+  <div class="card min-w-0">
+    <p class="text-sm font-bold text-accent">{wt.name} · research result</p>
+    <p class="mt-2">
+      <span class="block text-5xl font-bold tracking-tight">{wt.headline.value}</span>
+      <span class="mt-1 block text-lg leading-snug font-semibold">{wt.headline.text}</span>
+    </p>
+    <div class="mt-4">
+      <Metrics items={wt.metrics} />
+    </div>
+    <a href={`/projects/${wt.slug}`} class="link mt-2">Read the case study <span aria-hidden="true">→</span></a>
+  </div>
 </section>

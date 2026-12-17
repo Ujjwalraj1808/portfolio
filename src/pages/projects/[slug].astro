@@ -1,0 +1,24 @@
+---
+import { hero } from "../../data/profile";
+import { projects, type Project } from "../../lib/projects";
+import Base from "../../layouts/Base.astro";
+import ProjectBody from "../../components/ProjectBody.astro";
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project: p } = Astro.props as { project: Project };
+---
+
+<Base title={`${p.name} · ${hero.name}`} description={p.short} path={`/projects/${p.slug}`}>
+  <div class="pt-6">
+    <a href="/#projects" class="link"><span aria-hidden="true">←</span> All projects</a>
+    <article class="card mt-3 min-w-0">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-5xl">{p.name}</h1>
+      <div class="mt-2">
+        <ProjectBody project={p} />
+      </div>
+    </article>
+  </div>
+</Base>

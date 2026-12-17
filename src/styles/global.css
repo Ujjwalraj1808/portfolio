@@ -30,30 +30,36 @@
   --color-muted: var(--t-muted);
   --color-accent: var(--t-accent);
   --color-accent-fg: var(--t-accent-fg);
+  --color-chip: var(--t-chip);
   --color-diff-add: var(--t-diff-add);
+  --color-diff-fg: var(--t-diff-fg);
 }
 
 :root {
   color-scheme: light;
-  --t-bg: #f7f9f8;
+  --t-bg: #f6f8fc;
   --t-surface: #ffffff;
-  --t-border: #d6dedb;
-  --t-fg: #121a16;
-  --t-muted: #4f5e58; /* 6.6:1 on #f7f9f8 */
-  --t-accent: #137a3d; /* 5.5:1 on #ffffff */
+  --t-border: #e3e8f2;
+  --t-fg: #101828;
+  --t-muted: #4b5565;
+  --t-accent: #2a49cc;
   --t-accent-fg: #ffffff;
-  --t-diff-add: #e3f6ea;
+  --t-chip: #eaf0ff;
+  --t-diff-add: #dcf5e3;
+  --t-diff-fg: #14532d;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --t-bg: #0b0f0d;
-  --t-surface: #111815;
-  --t-border: #233029;
-  --t-fg: #e6ebe8;
-  --t-muted: #9aaaa2; /* 7.6:1 on #0b0f0d */
-  --t-accent: #4ade80; /* 10.6:1 on #0b0f0d */
-  --t-accent-fg: #06130b;
-  --t-diff-add: #0f2a1a;
+  --t-bg: #0a0d1c;
+  --t-surface: #131832;
+  --t-border: #2b3259;
+  --t-fg: #eef0ff;
+  --t-muted: #adb2d2;
+  --t-accent: #a99dff;
+  --t-accent-fg: #0a0d1c;
+  --t-chip: #20284d;
+  --t-diff-add: #15331f;
+  --t-diff-fg: #93e2a4;
 }
 
 html {
@@ -89,30 +95,27 @@ body {
 .container-x {
   @apply mx-auto w-full max-w-5xl px-4 sm:px-6;
 }
-.section-title {
-  @apply font-mono text-sm text-accent;
-}
-.section-title::before {
-  content: "# ";
-}
 .section-heading {
-  @apply mt-1 text-2xl font-semibold tracking-tight sm:text-3xl;
+  @apply text-2xl font-bold tracking-tight sm:text-3xl;
 }
 .tag {
-  @apply inline-block rounded border border-border bg-surface px-2 py-0.5 font-mono text-xs text-fg;
+  @apply inline-block rounded-full bg-chip px-3 py-1 text-xs text-fg;
 }
 .btn-primary,
 .btn-ghost {
-  @apply inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-colors;
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border px-5 py-2 text-sm font-semibold transition-colors;
 }
 .btn-primary {
   @apply border-accent bg-accent text-accent-fg hover:opacity-90;
 }
 .btn-ghost {
-  @apply border-border bg-surface text-fg hover:border-accent;
+  @apply border-border bg-surface text-fg hover:border-accent hover:text-accent;
+}
+.link {
+  @apply inline-flex min-h-11 items-center gap-1 text-sm font-bold text-accent underline-offset-4 hover:underline;
 }
 .card {
-  @apply rounded-lg border border-border bg-surface p-5 sm:p-6;
+  @apply rounded-2xl border border-border bg-surface p-5 shadow-[0_8px_30px_rgb(30_50_110/0.07)] sm:p-6;
 }
 .prompt::before {
   content: "$ ";

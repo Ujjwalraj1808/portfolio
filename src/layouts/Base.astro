@@ -3,6 +3,15 @@ import "../styles/global.css";
 import { site, hero, contact, education } from "../data/profile";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import ChatWidget from "../components/ChatWidget.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+const { title = site.title, description = site.description, path = "" } = Astro.props;
+const pageUrl = path ? new URL(path, site.url).href : site.url;
 
 const ogImage = new URL("/og.png", site.url).href;
 const jsonLd = {
@@ -19,25 +28,25 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.title}</title>
-    <meta name="description" content={site.description} />
-    <link rel="canonical" href={site.url} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={site.title} />
-    <meta property="og:description" content={site.description} />
-    <meta property="og:url" content={site.url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={site.title} />
-    <meta name="twitter:description" content={site.description} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -51,8 +60,8 @@ const jsonLd = {
         } catch {
           // storage blocked: fall through to the default
         }
-        // Dark by default; the toggle's choice is remembered per browser.
-        document.documentElement.dataset.theme = stored === "light" ? "light" : "dark";
+        // Light by default; the toggle's choice is remembered per browser.
+        document.documentElement.dataset.theme = stored === "dark" ? "dark" : "light";
       })();
     </script>
   </head>
@@ -67,5 +76,6 @@ const jsonLd = {
       <slot />
     </main>
     <Footer />
+    <ChatWidget />
   </body>
 </html>

@@ -1,0 +1,18 @@
+---
+/** Figures with their labels, in tinted boxes. */
+interface Props {
+  items: { value: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+
+<dl class="flex flex-wrap gap-3">
+  {
+    items.map((m) => (
+      <div class="flex min-w-0 flex-1 basis-28 flex-col-reverse justify-end rounded-xl bg-chip p-3">
+        <dt class="mt-1 text-xs leading-relaxed text-muted">{m.label}</dt>
+        <dd class="text-xl font-bold tracking-tight tabular-nums">{m.value}</dd>
+      </div>
+    ))
+  }
+</dl>

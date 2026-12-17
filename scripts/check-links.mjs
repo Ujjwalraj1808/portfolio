@@ -38,7 +38,10 @@ for (const file of htmlFiles) {
     } else {
       const path = url.split(/[?#]/)[0];
       const target = join(dist, path);
-      const ok = existsSync(target) && (statSync(target).isFile() || existsSync(join(target, "index.html")));
+      // "/projects/x" is served from projects/x.html (Astro build.format "file").
+      const ok =
+        (existsSync(target) && (statSync(target).isFile() || existsSync(join(target, "index.html")))) ||
+        existsSync(`${target}.html`);
       if (!ok) errors.push(`${relative(dist, file)}: missing file ${path}`);
     }
   }

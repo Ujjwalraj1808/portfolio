@@ -25,7 +25,7 @@ export const hero = {
   titleTags: ["CI/CD", "Docker", "Kubernetes", "Terraform", "AWS", "GitHub Actions"],
   tagline:
     "MCA student building reliable CI/CD pipelines, Kubernetes and Terraform deployments, and researching resource waste in GitHub Actions workflows.",
-  badge: "Open to entry-level DevOps, Cloud, MLOps roles",
+  badge: "Open to entry-level DevOps, Cloud, SRE and MLOps roles · Available to join immediately",
   resumeUrl: "https://drive.google.com/file/d/1JXC1Xak5xybDp45jMqIG9kAyLDdDR5Rz/view?usp=sharing",
   /** Lines the hero terminal types. `cmd` is typed, `out` lines appear after it. */
   terminal: [
@@ -54,31 +54,31 @@ export const about = {
 
 export const skills: { group: string; items: string[] }[] = [
   {
-    group: "DevOps & Cloud",
+    // First group = core skills; the Skills section shows it larger.
+    group: "Core",
     items: [
       "Linux",
       "Git",
-      "GitHub",
       "GitHub Actions",
       "CI/CD",
       "Docker",
-      "Docker Compose",
       "Kubernetes",
       "Helm",
       "Argo CD (GitOps)",
       "Terraform (IaC)",
       "AWS (EC2, VPC, IAM, S3)",
-      "Cloudflare Pages/Workers",
-      "GHCR",
-      "Render",
-      "Bash/Shell Scripting",
+      "Python",
     ],
+  },
+  {
+    group: "DevOps & Cloud",
+    items: ["GitHub", "Docker Compose", "Cloudflare Pages/Workers", "GHCR", "Render", "Bash/Shell Scripting"],
   },
   {
     group: "Monitoring & Security",
     items: ["Prometheus", "Alertmanager", "Grafana", "k6 load testing", "Health checks", "Rate limiting", "Trivy", "pip-audit", "Dependabot", "actionlint"],
   },
-  { group: "Programming", items: ["Python", "TypeScript/JavaScript", "Java", "C", "C++", "SQL", "YAML"] },
+  { group: "Programming", items: ["TypeScript/JavaScript", "Java", "C", "C++", "SQL", "YAML"] },
   {
     group: "AI/ML",
     items: [
@@ -129,8 +129,39 @@ export const experience = [
 
 /* ---------- Projects ---------- */
 
+/**
+ * A screenshot or architecture diagram. While `src` is "" nothing is rendered on the
+ * live site (`npm run dev` shows a dashed box where it will go). To fill a slot, put the
+ * image in public/media/ and set src (e.g. "/media/weather-architecture.png"), alt,
+ * width and height.
+ */
+export interface Media {
+  kind: "screenshot" | "architecture diagram";
+  src: string;
+  alt: string;
+  /** Shown under the image. */
+  caption?: string;
+  width: number;
+  height: number;
+}
+const slot = (kind: Media["kind"]): Media => ({ kind, src: "", alt: "", width: 1600, height: 900 });
+
 export const workflowtrim = {
   name: "WorkflowTrim",
+  slug: "workflowtrim",
+  /** Short line and figures for the home page; the full text is on the case-study page. */
+  short: "Finds and safely repairs wasted compute in GitHub Actions workflows: detects 8 smells, auto-repairs 6.",
+  /** The hero's headline result, then three supporting figures. */
+  headline: { value: "99.8%", text: "of 817 repositories had at least one resource-waste smell." },
+  metrics: [
+    { value: "18,002", label: "repairs on a 9,128-file snapshot (repair v0.12)" },
+    { value: "0.80 / 0.99", label: "detector precision / recall against two human annotators" },
+    { value: "364", label: "tests, 95% coverage (v1.4, public dev branch)" },
+  ],
+  media: [
+    slot("architecture diagram"),
+    { kind: "screenshot" as const, src: "/media/workflowtrim-demo.webp", alt: "WorkflowTrim web demo listing the findings for a public repository", caption: "Web demo run on the public repository fastify/fastify", width: 1440, height: 900 },
+  ],
   subtitle: "Research project, Galgotias University · 2026 – Present",
   status: "Latest release v1.2 (paper results from v1.0); current code: repair v0.12",
   doi: "10.5281/zenodo.23417009",
@@ -200,6 +231,18 @@ export const workflowtrim = {
 
 export const weatherApp = {
   name: "AI Weather Forecast App",
+  slug: "ai-weather-forecast-app",
+  short: "FastAPI rain-prediction service, deployed with Docker, Kubernetes, Terraform and GitHub Actions.",
+  metrics: [
+    { value: "41 s", label: "to roll back a broken release by git revert (Argo CD drill on kind)" },
+    { value: "138 s", label: "to a healthy app after terraform apply on AWS" },
+    { value: "105", label: "offline tests" },
+  ],
+  media: [
+    slot("architecture diagram"),
+    { kind: "screenshot" as const, src: "/media/weather-noida.webp", alt: "Weather app showing the forecast and rain estimate for Noida", caption: "The live app showing Noida", width: 1440, height: 900 },
+    { kind: "screenshot" as const, src: "/media/weather-grafana-drill.webp", alt: "Grafana dashboard with the 5xx error ratio at 100% and the HighErrorRate alert firing", caption: "Grafana during a failure drill on Docker Compose: HighErrorRate firing", width: 1440, height: 680 },
+  ],
   repoUrl: "https://github.com/Ujjwalraj1808/AI-Weather-Forecast-App",
   /** Shown as a "Live" button only when non-empty. */
   liveUrl: "https://ai-weather-forecast-app.onrender.com",
@@ -220,6 +263,17 @@ export const weatherApp = {
 
 export const devopsCopilot = {
   name: "DevOps Copilot",
+  slug: "devops-copilot",
+  short: "RAG assistant over the official GitHub Actions and Docker docs with verified citations; reviews CI workflows.",
+  metrics: [
+    { value: "497", label: "official doc pages, 2,221 chunks" },
+    { value: "263", label: "tests, 87.9% coverage" },
+    { value: "880 → 638 MB", label: "non-root Docker image" },
+  ],
+  media: [
+    slot("architecture diagram"),
+    { kind: "screenshot" as const, src: "/media/copilot-workflow-review.webp", alt: "DevOps Copilot reviewing a workflow and showing a repair diff", caption: "Workflow review with a repair diff, running locally", width: 1440, height: 900 },
+  ],
   repoUrl: "https://github.com/Ujjwalraj1808/devops-copilot",
   description:
     "AI assistant over the official GitHub Actions and Docker documentation that answers with verified citations and also reviews your CI workflows.",
@@ -234,6 +288,13 @@ export const devopsCopilot = {
 
 export const portfolioProject = {
   name: "Personal Portfolio Website",
+  slug: "portfolio",
+  short: "This site: Astro + Tailwind on Cloudflare Pages with a serverless Gemini assistant.",
+  metrics: [
+    { value: "4", label: "GitHub Actions workflows" },
+    { value: "0", label: "findings from my own WorkflowTrim checks" },
+  ],
+  media: [slot("screenshot")],
   /** Fill in once the repo exists; the Repo button is hidden while empty. */
   repoUrl: "https://github.com/Ujjwalraj1808/portfolio",
   description:

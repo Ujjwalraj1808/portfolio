@@ -1,0 +1,101 @@
+---
+/** Everything about one project; used by the home page card and the project page. */
+import { workflowtrim as wt, weatherApp, devopsCopilot, portfolioProject } from "../data/profile";
+import type { Project } from "../lib/projects";
+import Metrics from "./Metrics.astro";
+import Diff from "./Diff.astro";
+import Media from "./Media.astro";
+import Tags from "./Tags.astro";
+import LinkButtons from "./LinkButtons.astro";
+
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+const isWt = p.slug === wt.slug;
+const full: Record<string, { overview: string; details: string[] }> = {
+  [wt.slug]: { overview: wt.summary, details: wt.bullets },
+  [weatherApp.slug]: { overview: weatherApp.description, details: weatherApp.highlights },
+  [devopsCopilot.slug]: { overview: devopsCopilot.description, details: devopsCopilot.highlights },
+  [portfolioProject.slug]: { overview: portfolioProject.description, details: [] },
+};
+const { overview, details } = full[p.slug]!;
+---
+
+{
+  isWt && (
+    <>
+      <p class="text-muted">{wt.subtitle}</p>
+      <p class="mt-1 text-xs text-muted">
+        {wt.status} · DOI: {wt.doi} · License: {wt.license}
+      </p>
+    </>
+  )
+}
+<p class="mt-3 max-w-3xl">{overview}</p>
+{isWt && <p class="mt-4 border-l-4 border-accent pl-3 text-lg font-bold">{wt.keyFinding}</p>}
+<div class="mt-4">
+  <Metrics items={p.metrics} />
+</div>
+
+<Media items={p.media} />
+
+{
+  p.slug === weatherApp.slug && (
+    <ol class="mt-5 flex flex-wrap items-center gap-y-2 text-xs font-semibold" aria-label="CI/CD pipeline">
+      {weatherApp.pipeline.map((stage, i) => (
+        <li class="flex items-center">
+          <span class="rounded-lg bg-chip px-2.5 py-1">{stage}</span>
+          {i < weatherApp.pipeline.length - 1 && (
+            <span class="px-1.5 text-accent" aria-hidden="true">
+              →
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+{
+  details.length > 0 && (
+    <ul class="mt-5 list-disc space-y-1.5 pl-5 text-sm text-muted">
+      {details.map((d) => (
+        <li>{d}</li>
+      ))}
+    </ul>
+  )
+}
+
+{
+  isWt && (
+    <div class="mt-6">
+      <Diff />
+      <table class="mt-6 w-full border-collapse text-xs">
+        <caption class="mb-2 text-left text-muted">Smell catalogue (first four of eight)</caption>
+        <thead>
+          <tr class="border-b border-border text-left text-muted">
+            <th scope="col" class="py-2 pr-3 font-medium">ID</th>
+            <th scope="col" class="py-2 pr-3 font-medium">Smell</th>
+            <th scope="col" class="py-2 font-medium">Repair</th>
+          </tr>
+        </thead>
+        <tbody>
+          {wt.smellTable.map((r) => (
+            <tr class="border-b border-border align-top">
+              <td class="py-2 pr-3 font-semibold text-accent">{r.id}</td>
+              <td class="py-2 pr-3">{r.smell}</td>
+              <td class:list={["py-2", r.repair === "detect-only" && "text-muted italic"]}>{r.repair}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+<Tags items={p.tags} />
+<div class="mt-3 flex flex-wrap gap-x-6">
+  <LinkButtons links={p.links} />
+  <slot />
+</div>
