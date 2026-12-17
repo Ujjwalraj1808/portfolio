@@ -6,12 +6,12 @@ import { hero } from "../data/profile";
 <div id="chat" class="fixed right-4 bottom-4 z-40 hidden flex-col items-end gap-3">
   <section
     id="chat-panel"
-    class="hidden w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden border border-border bg-surface shadow-xl"
+    class="hidden w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-xl"
     aria-labelledby="chat-title"
   >
     <header class="flex items-center justify-between border-b border-border px-4 py-2.5">
-      <h2 id="chat-title" class="font-mono text-sm"><span class="text-accent">?</span> Ask about {hero.name.split(" ")[0]}</h2>
-      <button id="chat-close" type="button" class="font-mono text-xs text-muted hover:text-fg" aria-label="Close chat">
+      <h2 id="chat-title" class="text-sm font-bold"><span class="text-accent">?</span> Ask about {hero.name.split(" ")[0]}</h2>
+      <button id="chat-close" type="button" class="min-h-11 px-2 text-xs text-muted hover:text-fg" aria-label="Close chat">
         close
       </button>
     </header>
@@ -27,7 +27,7 @@ import { hero } from "../data/profile";
         required
         autocomplete="off"
         placeholder="Ask a question…"
-        class="min-w-0 flex-1 rounded border border-border bg-bg px-3 py-2 text-sm"
+        class="min-w-0 flex-1 rounded-full border border-border bg-bg px-4 py-2 text-sm"
       />
       <button type="submit" class="btn-primary px-3 py-2">Send</button>
     </form>

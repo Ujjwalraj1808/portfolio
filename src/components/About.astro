@@ -1,13 +1,12 @@
 ---
-import { about } from "../data/profile";
+import { about, hero } from "../data/profile";
 import Section from "./Section.astro";
 import Terminal from "./Terminal.astro";
-import { hero } from "../data/profile";
 ---
 
-<Section id="about" title="about" heading="About">
-  {about.paragraphs.map((p) => <p class="max-w-prose text-muted leading-relaxed">{p}</p>)}
-  <div class="mt-8">
+<Section id="about" heading="About">
+  {about.paragraphs.map((p) => <p class="max-w-3xl leading-relaxed text-muted">{p}</p>)}
+  <div class="mt-6 max-w-3xl">
     <Terminal lines={hero.terminal} />
   </div>
 </Section>

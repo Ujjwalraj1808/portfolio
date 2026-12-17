@@ -28,7 +28,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -60,8 +60,8 @@ const jsonLd = {
         } catch {
           // storage blocked: fall through to the default
         }
-        // Dark by default; the toggle's choice is remembered per browser.
-        document.documentElement.dataset.theme = stored === "light" ? "light" : "dark";
+        // Light by default; the toggle's choice is remembered per browser.
+        document.documentElement.dataset.theme = stored === "dark" ? "dark" : "light";
       })();
     </script>
   </head>

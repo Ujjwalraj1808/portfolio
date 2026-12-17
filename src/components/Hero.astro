@@ -3,40 +3,39 @@ import { hero, workflowtrim as wt } from "../data/profile";
 import Metrics from "./Metrics.astro";
 ---
 
-<section class="py-10 sm:py-16" aria-labelledby="hero-heading">
-  <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-    <h1 id="hero-heading" class="font-mono text-2xl font-bold tracking-tight">{hero.name}</h1>
-    <p class="font-medium text-muted">{hero.title}</p>
-    <p class="font-mono text-xs text-accent sm:ml-auto">{hero.badge}</p>
-  </div>
-
-  <div class="mt-6 border-t-2 border-fg pt-6">
-    <p class="section-title">{wt.name} · research result</p>
-    <p class="mt-3 grid items-end gap-x-8 gap-y-2 md:grid-cols-[auto_1fr]">
-      <span class="font-mono text-[clamp(4.5rem,19vw,10rem)] leading-[0.9] font-bold tracking-tighter text-accent">{wt.headline.value}</span>
-      <span class="max-w-md text-2xl leading-snug font-semibold tracking-tight sm:text-3xl md:pb-2">{wt.headline.text}</span>
-    </p>
-    <div class="mt-8">
-      <Metrics items={wt.metrics} />
+<section class="grid gap-8 py-8 sm:py-12 lg:grid-cols-[1.15fr_1fr] lg:items-center" aria-labelledby="hero-heading">
+  <div class="min-w-0">
+    <p class="inline-block rounded-2xl bg-chip px-3 py-1.5 text-sm font-semibold text-accent">{hero.badge}</p>
+    <h1 id="hero-heading" class="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">{hero.name}</h1>
+    <p class="mt-2 text-xl font-semibold">{hero.title}</p>
+    <p class="mt-1 text-sm font-semibold text-accent">{hero.titleTags.join(" · ")}</p>
+    <p class="mt-4 max-w-prose text-muted">{hero.tagline}</p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      {
+        hero.resumeUrl && (
+          <a
+            href={hero.resumeUrl}
+            class="btn-ghost"
+            {...(/^https?:\/\//.test(hero.resumeUrl) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
+            Download Resume
+          </a>
+        )
+      }
+      <a href="#contact" class="btn-ghost">Contact</a>
     </div>
   </div>
 
-  <p class="mt-8 max-w-prose text-muted">{hero.tagline}</p>
-  <p class="mt-2 font-mono text-xs text-muted">{hero.titleTags.join(" · ")}</p>
-  <div class="mt-6 flex flex-wrap gap-3">
-    <a href={`/projects/${wt.slug}`} class="btn-primary">Read the case study</a>
-    <a href="#projects" class="btn-ghost">View Projects</a>
-    {
-      hero.resumeUrl && (
-        <a
-          href={hero.resumeUrl}
-          class="btn-ghost"
-          {...(/^https?:\/\//.test(hero.resumeUrl) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        >
-          Download Resume
-        </a>
-      )
-    }
-    <a href="#contact" class="btn-ghost">Contact</a>
+  <div class="card min-w-0">
+    <p class="text-sm font-bold text-accent">{wt.name} · research result</p>
+    <p class="mt-2">
+      <span class="block text-5xl font-bold tracking-tight">{wt.headline.value}</span>
+      <span class="mt-1 block text-lg leading-snug font-semibold">{wt.headline.text}</span>
+    </p>
+    <div class="mt-4">
+      <Metrics items={wt.metrics} />
+    </div>
+    <a href={`/projects/${wt.slug}`} class="link mt-2">Read the case study <span aria-hidden="true">→</span></a>
   </div>
 </section>

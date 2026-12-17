@@ -1,21 +1,23 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
+import { hero } from "../data/profile";
 const links = [
   ["/#about", "about"],
   ["/#skills", "skills"],
   ["/#experience", "experience"],
   ["/#projects", "projects"],
   ["/#education", "education"],
+  ["/#github", "github"],
   ["/#contact", "contact"],
 ];
 ---
 
 <header class="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur">
   <nav class="container-x flex h-14 items-center justify-between gap-4" aria-label="Primary">
-    <a href="/" class="font-mono text-sm font-semibold"
-      ><span class="text-accent">~</span>/ujjwal</a
+    <a href="/" class="text-sm font-semibold"
+      >{hero.name}</a
     >
-    <ul class="hidden items-center gap-5 font-mono text-sm sm:flex">
+    <ul class="hidden items-center gap-5 text-sm sm:flex">
       {
         links.map(([href, label]) => (
           <li>
@@ -30,11 +32,11 @@ const links = [
       <ThemeToggle />
       <details class="relative sm:hidden">
         <summary
-          class="btn-ghost cursor-pointer list-none px-3 py-1.5 font-mono text-xs"
+          class="btn-ghost list-none px-3 text-xs"
           aria-label="Open menu">menu</summary
         >
         <ul
-          class="absolute right-0 mt-2 w-44 border border-border bg-surface p-2 font-mono text-sm shadow-lg"
+          class="absolute right-0 mt-2 w-44 rounded-xl border border-border bg-surface p-2 text-sm shadow-lg"
         >
           {
             links.map(([href, label]) => (

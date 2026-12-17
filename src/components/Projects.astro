@@ -2,46 +2,36 @@
 import { chatbotProject } from "../data/profile";
 import { projects } from "../lib/projects";
 import Section from "./Section.astro";
-import Metrics from "./Metrics.astro";
+import ProjectBody from "./ProjectBody.astro";
 import LinkButtons from "./LinkButtons.astro";
 ---
 
-<Section id="projects" title="projects" heading="Projects">
-  <ul>
+<Section id="projects" heading="Projects">
+  <div class="grid gap-5">
     {
       projects.map((p) => (
-        <li class="border-b border-border py-8 first:pt-0">
-          <article aria-labelledby={`${p.slug}-heading`}>
-            <h3 id={`${p.slug}-heading`} class="text-2xl font-semibold tracking-tight">
-              <a href={`/projects/${p.slug}`} class="hover:text-accent">
-                {p.name}
-              </a>
-            </h3>
-            <p class="mt-2 max-w-prose text-muted">{p.short}</p>
-            <div class="mt-4">
-              <Metrics items={p.metrics} />
-            </div>
-            <p class="mt-3 font-mono text-xs text-muted">{p.tags.slice(0, 5).join(" · ")}</p>
-            <div class="mt-3 flex flex-wrap items-center gap-x-6">
-              <a href={`/projects/${p.slug}`} class="link">
-                Case study <span class="sr-only">of {p.name}</span> <span aria-hidden="true">→</span>
-              </a>
-              <LinkButtons links={p.links} />
-            </div>
-          </article>
-        </li>
+        <article class="card min-w-0" aria-labelledby={`${p.slug}-heading`}>
+          <h3 id={`${p.slug}-heading`} class="text-2xl font-bold tracking-tight">
+            {p.name}
+          </h3>
+          <ProjectBody project={p}>
+            <a href={`/projects/${p.slug}`} class="link">
+              Open as a page <span class="sr-only">: {p.name}</span> <span aria-hidden="true">→</span>
+            </a>
+          </ProjectBody>
+        </article>
       ))
     }
     {
       chatbotProject.repoUrl && (
-        <li class="border-b border-border py-8">
-          <h3 class="text-2xl font-semibold tracking-tight">{chatbotProject.name}</h3>
-          <p class="font-mono text-xs text-muted">{chatbotProject.period}</p>
-          <p class="mt-2 max-w-prose text-muted">{chatbotProject.description}</p>
-          <p class="mt-3 font-mono text-xs text-muted">{chatbotProject.tags.join(" · ")}</p>
+        <article class="card">
+          <h3 class="text-2xl font-bold tracking-tight">{chatbotProject.name}</h3>
+          <p class="text-xs text-muted">{chatbotProject.period}</p>
+          <p class="mt-2 max-w-3xl text-muted">{chatbotProject.description}</p>
+          <p class="mt-3 text-xs text-muted">{chatbotProject.tags.join(" · ")}</p>
           <LinkButtons links={[["Repo", chatbotProject.repoUrl]]} />
-        </li>
+        </article>
       )
     }
-  </ul>
+  </div>
 </Section>

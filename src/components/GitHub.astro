@@ -8,22 +8,22 @@ const repos = await fetchRepos(site.githubUser);
 
 {
   repos.length > 0 && (
-    <Section id="github" title="github" heading="Recent repositories">
-      <ul class="border-t border-border">
+    <Section id="github" heading="Recent repositories">
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {repos.map((r) => (
-          <li class="border-b border-border py-4">
-            <a href={r.url} class="font-mono text-sm font-semibold hover:text-accent" rel="noopener">
+          <li class="card min-w-0">
+            <a href={r.url} class="font-bold break-words hover:text-accent" rel="noopener">
               {r.name}
             </a>
             {r.description && <p class="mt-1 text-sm text-muted">{r.description}</p>}
-            <p class="mt-2 flex gap-4 font-mono text-xs text-muted">
+            <p class="mt-2 flex gap-4 text-xs text-muted">
               {r.language && <span>{r.language}</span>}
               {r.stars > 0 && <span>★ {r.stars}</span>}
             </p>
           </li>
         ))}
       </ul>
-      <p class="mt-5 font-mono text-xs text-muted">
+      <p class="mt-5 text-xs text-muted">
         Fetched at build time; the site rebuilds daily.{" "}
         <a href={`https://github.com/${site.githubUser}`} class="text-accent underline" rel="noopener">
           All repositories ↗

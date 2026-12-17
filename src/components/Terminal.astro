@@ -13,7 +13,7 @@ const { lines } = Astro.props;
 
 <div
   id="terminal"
-  class="border border-border bg-surface font-mono text-[13px] leading-6"
+  class="overflow-hidden rounded-2xl border border-border bg-surface font-mono text-[13px] leading-6"
   role="img"
   aria-label={`Terminal showing ${lines.map((l) => l.cmd).join(", ")}`}
 >
