@@ -4,6 +4,8 @@ Personal portfolio of Ujjwal Raj — DevOps & Cloud Engineer. Astro (static) + T
 
 All content lives in **`src/data/profile.ts`**. To update the site, edit that file only.
 
+Each project has a case-study page at `/projects/<slug>`. To add a screenshot or architecture diagram, put the image in `public/media/` and fill that project's `media` slot in `profile.ts`; empty slots are left out of the build (`npm run dev` shows where they go).
+
 ## Folder structure
 
 ```

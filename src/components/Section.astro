@@ -7,10 +7,14 @@ interface Props {
 const { id, title, heading } = Astro.props;
 ---
 
-<section id={id} class="scroll-mt-20 py-12 sm:py-16" aria-labelledby={`${id}-heading`}>
-  <p class="section-title">{title}</p>
-  <h2 id={`${id}-heading`} class="section-heading">{heading}</h2>
-  <div class="mt-7">
-    <slot />
+<section id={id} class="scroll-mt-20 border-t border-border py-12 sm:py-16" aria-labelledby={`${id}-heading`}>
+  <div class="grid gap-7 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-10">
+    <div>
+      <p class="section-title" aria-hidden="true">{title}</p>
+      <h2 id={`${id}-heading`} class="section-heading">{heading}</h2>
+    </div>
+    <div class="min-w-0">
+      <slot />
+    </div>
   </div>
 </section>

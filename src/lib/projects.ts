@@ -1,0 +1,23 @@
+/** The project cards and case-study pages, in display order. Hidden while repoUrl is empty. */
+import { workflowtrim, weatherApp, devopsCopilot, portfolioProject, type Media } from "../data/profile";
+
+export interface Project {
+  slug: string;
+  name: string;
+  short: string;
+  metrics: { value: string; label: string }[];
+  media: Media[];
+  tags: string[];
+  links: [string, string][];
+}
+
+const entries: (Omit<Project, "links"> & { repoUrl: string; extra?: [string, string] })[] = [
+  { ...workflowtrim, extra: ["DOI", workflowtrim.doiUrl] },
+  { ...weatherApp, extra: ["Live", weatherApp.liveUrl] },
+  devopsCopilot,
+  portfolioProject,
+];
+
+export const projects: Project[] = entries
+  .filter((p) => p.repoUrl !== "")
+  .map((p) => ({ ...p, links: [["Repo", p.repoUrl], ...(p.extra ? [p.extra] : [])] }));

@@ -1,0 +1,18 @@
+---
+/** Figures with their labels, separated by hairline rules. */
+interface Props {
+  items: { value: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+
+<dl class="grid border-t border-border sm:auto-cols-fr sm:grid-flow-col">
+  {
+    items.map((m) => (
+      <div class="flex flex-col-reverse justify-end border-b border-border py-3 sm:border-b-0 sm:border-l sm:px-4 sm:first:border-l-0 sm:first:pl-0">
+        <dt class="mt-1 text-sm text-muted">{m.label}</dt>
+        <dd class="font-mono text-2xl font-bold tracking-tight tabular-nums">{m.value}</dd>
+      </div>
+    ))
+  }
+</dl>

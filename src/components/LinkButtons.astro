@@ -1,5 +1,5 @@
 ---
-/** Renders a button per [label, url]; entries with an empty url are skipped. */
+/** Renders a link per [label, url]; entries with an empty url are skipped. */
 interface Props {
   links: [string, string][];
 }
@@ -7,14 +7,10 @@ const links = Astro.props.links.filter(([, url]) => url !== "");
 ---
 
 {
-  links.length > 0 && (
-    <div class="mt-5 flex flex-wrap gap-3">
-      {links.map(([label, url]) => (
-        <a href={url} class="btn-ghost" rel="noopener">
-          {label}
-          <span aria-hidden="true">↗</span>
-        </a>
-      ))}
-    </div>
-  )
+  links.map(([label, url]) => (
+    <a href={url} class="link" rel="noopener">
+      {label}
+      <span aria-hidden="true">↗</span>
+    </a>
+  ))
 }

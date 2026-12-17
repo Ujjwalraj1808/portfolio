@@ -1,0 +1,13 @@
+---
+import { workflowtrim as wt } from "../data/profile";
+---
+
+<figure class="min-w-0">
+  <figcaption class="mb-2 font-mono text-xs text-muted">{wt.diff.caption}</figcaption>
+  <div class="grid gap-3 text-xs leading-5 md:grid-cols-[2fr_3fr]">
+    <pre class="min-w-0 overflow-x-auto border border-border bg-surface p-3 font-mono" tabindex="0" aria-label="Before repair"><span class="text-muted"># before</span>
+{wt.diff.before.join("\n")}</pre>
+    <pre class="min-w-0 overflow-x-auto border border-border bg-surface p-3 font-mono" tabindex="0" aria-label="After repair"><span class="text-muted"># after</span>
+{wt.diff.after.map((l) => <span class:list={["block", l.startsWith("+") && "bg-diff-add text-diff-fg"]}>{l}</span>)}</pre>
+  </div>
+</figure>

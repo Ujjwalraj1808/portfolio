@@ -27,15 +27,15 @@ export const GET: APIRoute = async () => {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "#0b0f0d",
-          color: "#e6ebe8",
+          background: "#111214",
+          color: "#ece9e2",
           fontFamily: "Inter",
         },
         children: [
           {
             type: "div",
             props: {
-              style: { display: "flex", fontFamily: "JetBrains Mono", fontSize: 28, color: "#4ade80" },
+              style: { display: "flex", fontFamily: "JetBrains Mono", fontSize: 28, color: "#ffb224" },
               children: `$ whoami`,
             },
           },
@@ -48,7 +48,7 @@ export const GET: APIRoute = async () => {
                 {
                   type: "div",
                   props: {
-                    style: { marginTop: 16, fontSize: 32, color: "#9aaaa2", display: "flex", flexWrap: "wrap" },
+                    style: { marginTop: 16, fontSize: 32, color: "#a5a29a", display: "flex", flexWrap: "wrap" },
                     children: `${hero.title} · ${hero.titleTags.join(" • ")}`,
                   },
                 },
@@ -63,7 +63,7 @@ export const GET: APIRoute = async () => {
                 justifyContent: "space-between",
                 fontFamily: "JetBrains Mono",
                 fontSize: 26,
-                color: "#9aaaa2",
+                color: "#a5a29a",
               },
               children: [
                 { type: "div", props: { style: { display: "flex" }, children: site.url.replace("https://", "") } },
