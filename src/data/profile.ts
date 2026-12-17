@@ -25,7 +25,7 @@ export const hero = {
   titleTags: ["CI/CD", "Docker", "Kubernetes", "Terraform", "AWS", "GitHub Actions"],
   tagline:
     "MCA student building reliable CI/CD pipelines, Kubernetes and Terraform deployments, and researching resource waste in GitHub Actions workflows.",
-  badge: "Open to entry-level DevOps, Cloud, MLOps roles",
+  badge: "Open to entry-level DevOps, Cloud, SRE and MLOps roles · Available to join immediately",
   resumeUrl: "https://drive.google.com/file/d/1JXC1Xak5xybDp45jMqIG9kAyLDdDR5Rz/view?usp=sharing",
   /** Lines the hero terminal types. `cmd` is typed, `out` lines appear after it. */
   terminal: [
@@ -139,6 +139,8 @@ export interface Media {
   kind: "screenshot" | "architecture diagram";
   src: string;
   alt: string;
+  /** Shown under the image. */
+  caption?: string;
   width: number;
   height: number;
 }
@@ -156,7 +158,10 @@ export const workflowtrim = {
     { value: "0.80 / 0.99", label: "detector precision / recall against two human annotators" },
     { value: "364", label: "tests, 95% coverage (v1.4, public dev branch)" },
   ],
-  media: [slot("architecture diagram"), slot("screenshot")],
+  media: [
+    slot("architecture diagram"),
+    { kind: "screenshot" as const, src: "/media/workflowtrim-demo.webp", alt: "WorkflowTrim web demo listing the findings for a public repository", caption: "Web demo run on the public repository fastify/fastify", width: 1440, height: 900 },
+  ],
   subtitle: "Research project, Galgotias University · 2026 – Present",
   status: "Latest release v1.2 (paper results from v1.0); current code: repair v0.12",
   doi: "10.5281/zenodo.23417009",
@@ -233,7 +238,11 @@ export const weatherApp = {
     { value: "138 s", label: "to a healthy app after terraform apply on AWS" },
     { value: "105", label: "offline tests" },
   ],
-  media: [slot("architecture diagram"), slot("screenshot")],
+  media: [
+    slot("architecture diagram"),
+    { kind: "screenshot" as const, src: "/media/weather-noida.webp", alt: "Weather app showing the forecast and rain estimate for Noida", caption: "The live app showing Noida", width: 1440, height: 900 },
+    { kind: "screenshot" as const, src: "/media/weather-grafana-drill.webp", alt: "Grafana dashboard with the 5xx error ratio at 100% and the HighErrorRate alert firing", caption: "Grafana during a failure drill on Docker Compose: HighErrorRate firing", width: 1440, height: 680 },
+  ],
   repoUrl: "https://github.com/Ujjwalraj1808/AI-Weather-Forecast-App",
   /** Shown as a "Live" button only when non-empty. */
   liveUrl: "https://ai-weather-forecast-app.onrender.com",
@@ -261,7 +270,10 @@ export const devopsCopilot = {
     { value: "263", label: "tests, 87.9% coverage" },
     { value: "880 → 638 MB", label: "non-root Docker image" },
   ],
-  media: [slot("architecture diagram"), slot("screenshot")],
+  media: [
+    slot("architecture diagram"),
+    { kind: "screenshot" as const, src: "/media/copilot-workflow-review.webp", alt: "DevOps Copilot reviewing a workflow and showing a repair diff", caption: "Workflow review with a repair diff, running locally", width: 1440, height: 900 },
+  ],
   repoUrl: "https://github.com/Ujjwalraj1808/devops-copilot",
   description:
     "AI assistant over the official GitHub Actions and Docker documentation that answers with verified citations and also reviews your CI workflows.",

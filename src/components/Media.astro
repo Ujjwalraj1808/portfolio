@@ -14,6 +14,7 @@ const shown = Astro.props.items.filter((m) => m.src || import.meta.env.DEV);
         m.src ? (
           <figure>
             <img src={m.src} alt={m.alt} width={m.width} height={m.height} loading="lazy" decoding="async" class="h-auto w-full border border-border" />
+            {m.caption && <figcaption class="mt-2 font-mono text-xs text-muted">{m.caption}</figcaption>}
           </figure>
         ) : (
           <div class="flex aspect-video items-center justify-center border-2 border-dashed border-border p-4 text-center font-mono text-sm text-muted">
