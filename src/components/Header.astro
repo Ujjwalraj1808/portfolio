@@ -52,3 +52,11 @@ const links = [
     </div>
   </nav>
 </header>
+
+<script>
+  // A menu link to a section on this page does not reload, so close the menu ourselves.
+  const menu = document.querySelector<HTMLDetailsElement>("header details");
+  menu?.addEventListener("click", (e) => {
+    if ((e.target as Element).closest("a")) menu.open = false;
+  });
+</script>

@@ -3,7 +3,7 @@ import { hero } from "../data/profile";
 ---
 
 <!-- Hidden until GET /api/chat reports configured: true (key + KV bound). Stays hidden in Docker, where there is no function. -->
-<div id="chat" class="fixed right-4 bottom-4 z-40 hidden flex-col items-end gap-3">
+<div id="chat" class="fixed right-4 bottom-4 z-40 hidden flex-col items-end gap-3 transition-transform focus-within:translate-y-0">
   <section
     id="chat-panel"
     class="hidden w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-xl"
@@ -32,8 +32,15 @@ import { hero } from "../data/profile";
       <button type="submit" class="btn-primary px-3 py-2">Send</button>
     </form>
   </section>
-  <button id="chat-open" type="button" class="btn-primary shadow-lg" aria-expanded="false" aria-controls="chat-panel">
-    Ask about {hero.name.split(" ")[0]}
+  <!-- A small round button on phones, so it covers less of the page. -->
+  <button
+    id="chat-open"
+    type="button"
+    class="btn-primary shadow-lg max-sm:size-12 max-sm:p-0"
+    aria-expanded="false"
+    aria-controls="chat-panel"
+  >
+    <span>Ask<span class="max-sm:sr-only"> about {hero.name.split(" ")[0]}</span></span>
   </button>
 </div>
 
@@ -53,6 +60,20 @@ import { hero } from "../data/profile";
       if (s.configured) root.classList.replace("hidden", "flex");
     })
     .catch(() => {});
+
+  // On phones the button slides away while scrolling down and returns on scrolling up.
+  const phone = window.matchMedia("(max-width: 639px)");
+  let lastY = window.scrollY;
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 8) return;
+      root.classList.toggle("translate-y-24", phone.matches && y > lastY && panel.classList.contains("hidden"));
+      lastY = y;
+    },
+    { passive: true },
+  );
 
   function toggle(show: boolean) {
     panel.classList.toggle("hidden", !show);
