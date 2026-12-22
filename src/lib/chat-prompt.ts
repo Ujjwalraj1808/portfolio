@@ -13,6 +13,7 @@ import {
   devopsCopilot,
   portfolioProject,
   chatbotProject,
+  openSource,
   education,
   certifications,
   contact,
@@ -66,6 +67,9 @@ ${experience
 
 ## Projects
 ${projects.join("\n\n")}
+
+## Open source (merged pull requests in other projects)
+${openSource.map((o) => `- ${o.repo} #${o.number}: ${o.summary} ${o.detail} ${o.url}`).join("\n")}
 
 ## Education
 ${education.map((e) => `- ${e.degree}, ${e.school}, ${e.period}${e.note ? ` (${e.note})` : ""}`).join("\n")}

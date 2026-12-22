@@ -114,16 +114,24 @@ export const experience = [
     ],
   },
   {
-    role: "Google AI-ML Virtual Intern",
-    org: "AICTE – EduSkills Virtual Internship Program",
+    role: "Google AI-ML Virtual Internship (AICTE–EduSkills program)",
+    org: "AICTE – EduSkills Virtual Internship Program (online)",
     period: "June 2026 – August 2026",
     bullets: [
       "Built and trained neural networks using TensorFlow, including CNNs for image recognition and classification.",
       "Implemented object detection models using TensorFlow Lite and Model Maker.",
-      "Integrated pretrained object detection models into mobile application workflows.",
-      "Built a product image search feature using on-device object detection for static images and live camera feeds.",
-      "Trained custom image classification models and integrated them into application workflows.",
     ],
+  },
+];
+
+/** Pull requests merged into other people's projects. Add only merged ones. */
+export const openSource = [
+  {
+    repo: "OpenAPITools/openapi-generator",
+    number: 26082,
+    url: "https://github.com/OpenAPITools/openapi-generator/pull/26082",
+    summary: "Stopped a Java Dubbo sample workflow from running twice per commit.",
+    detail: "Merged in December 2026. WorkflowTrim found and produced the change.",
   },
 ];
 

@@ -1,0 +1,22 @@
+---
+import { openSource } from "../data/profile";
+import Section from "./Section.astro";
+---
+
+<Section id="open-source" heading="Open Source">
+  <ul class="grid gap-4">
+    {
+      openSource.map((o) => (
+        <li class="card">
+          <h3 class="font-bold break-words">
+            <a href={o.url} class="hover:text-accent" rel="noopener">
+              {o.repo} #{o.number} <span aria-hidden="true">↗</span>
+            </a>
+          </h3>
+          <p class="mt-2">{o.summary}</p>
+          <p class="mt-1 text-sm text-muted">{o.detail}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
