@@ -1,32 +1,50 @@
 ---
-import { chatbotProject } from "../data/profile";
+import { chatbotProject, weatherApp, workflowtrim as wt } from "../data/profile";
 import { projects } from "../lib/projects";
 import Section from "./Section.astro";
 import Metrics from "./Metrics.astro";
 import Tags from "./Tags.astro";
 import LinkButtons from "./LinkButtons.astro";
+
+/** Lines the sample repair adds, for the WorkflowTrim card. */
+const addedLines = wt.diff.after.filter((line) => !wt.diff.before.includes(line));
 ---
 
 <Section id="projects" heading="Projects">
   <div class="grid gap-5">
     {
       projects.map((p) => {
-        const image = p.media.find((m) => m.src);
+        // One image per card; the weather card also shows its Grafana screenshot.
+        const images = p.media.filter((m) => m.src).slice(0, p.slug === weatherApp.slug ? 2 : 1);
         return (
           <article class="card min-w-0" aria-labelledby={`${p.slug}-heading`}>
             <h3 id={`${p.slug}-heading`} class="text-2xl font-bold tracking-tight">
               {p.name}
             </h3>
+            {p.slug === wt.slug && <p class="text-xs text-muted">{wt.subtitle}</p>}
             <p class="mt-1 max-w-3xl">{p.short}</p>
-            <div class:list={["mt-4 grid items-start gap-4", image && "md:grid-cols-[1.2fr_1fr]"]}>
+            <div class:list={["mt-4 grid items-start gap-4", images.length > 0 && "md:grid-cols-[1.2fr_1fr]"]}>
               <div class="min-w-0">
                 <Metrics items={p.cardMetrics ?? p.metrics} />
                 <Tags items={p.stack} />
               </div>
-              {image && (
-                <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" class="h-auto w-full rounded-xl border border-border" />
+              {images.length > 0 && (
+                <div class="grid min-w-0 gap-3">
+                  {images.map((m) => (
+                    <figure class="min-w-0">
+                      <img src={m.src} alt={m.alt} width={m.width} height={m.height} loading="lazy" decoding="async" class="h-auto w-full rounded-xl border border-border" />
+                      {images.length > 1 && <figcaption class="mt-1 text-xs text-muted">{m.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
               )}
             </div>
+            {p.slug === wt.slug && (
+              <figure class="mt-4 min-w-0">
+                <figcaption class="text-xs text-muted">Lines added by a sample repair</figcaption>
+                <pre class="mt-1 overflow-x-auto rounded-xl border border-border bg-bg p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap break-words"><code>{addedLines.join("\n")}</code></pre>
+              </figure>
+            )}
             <div class="mt-3 flex flex-wrap items-center gap-x-6">
               <a href={`/projects/${p.slug}`} class="link">
                 Read the case study <span class="sr-only">: {p.name}</span> <span aria-hidden="true">→</span>
