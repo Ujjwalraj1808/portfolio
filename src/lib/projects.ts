@@ -12,6 +12,8 @@ export interface Project {
   stack: string[];
   /** Note about a free-hosted demo that may need waking. */
   demoNote?: string;
+  /** Short recording of the project, shown on its case-study page when opened. */
+  demo?: { src: string; alt: string; caption: string; width: number; height: number };
   media: Media[];
   tags: string[];
   links: [string, string][];

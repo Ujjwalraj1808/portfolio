@@ -39,6 +39,19 @@ const { overview, details } = full[p.slug]!;
   <Metrics items={p.metrics} />
 </div>
 
+{
+  p.demo && (
+    <details class="mt-5">
+      <summary class="link cursor-pointer">Watch a short demo</summary>
+      <figure class="mt-2">
+        {/* Lazy inside a closed <details>: not downloaded until opened, and it can be closed to stop it. */}
+        <img src={p.demo.src} alt={p.demo.alt} width={p.demo.width} height={p.demo.height} loading="lazy" decoding="async" class="h-auto w-full rounded-xl border border-border" />
+        <figcaption class="mt-1 text-xs text-muted">{p.demo.caption}</figcaption>
+      </figure>
+    </details>
+  )
+}
+
 <Media items={p.media} />
 
 {p.slug === weatherApp.slug && <WeatherArchitecture />}

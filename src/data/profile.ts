@@ -201,6 +201,7 @@ export const workflowtrim = {
     { kind: "screenshot" as const, src: "/media/workflowtrim-demo.webp", alt: "WorkflowTrim web demo listing the findings for a public repository", caption: "Web demo run on the public repository fastify/fastify", width: 1440, height: 900 },
   ],
   subtitle: "Research project, Galgotias University · 2026 – Present",
+  demo: { src: "/media/workflowtrim-analyze-demo.webp", alt: "Animation: typing fastify/fastify into the WorkflowTrim web demo, pressing Analyze and scrolling through the findings", caption: "12-second recording of the web demo, December 2026", width: 960, height: 600 },
   stack: ["Python", "GitHub Actions", "YAML", "actionlint", "Streamlit", "pytest"],
   demoNote: "The web demo at workflowtrim.streamlit.app is on free hosting and sleeps when idle. If you see a sleep screen, press its wake button and give it a moment.",
   status: "Latest release v1.2 (paper results from v1.0); current code: repair v0.12",
@@ -287,6 +288,7 @@ export const weatherApp = {
   repoUrl: "https://github.com/Ujjwalraj1808/AI-Weather-Forecast-App",
   /** Shown as a "Live" button only when non-empty. */
   liveUrl: "https://ai-weather-forecast-app.onrender.com",
+  demo: { src: "/media/weather-search-demo.webp", alt: "Animation: searching for Noida in the weather app, then scrolling through the forecast and the rain estimate", caption: "10-second recording of the live app, December 2026", width: 960, height: 600 },
   description:
     "FastAPI weather service with a scikit-learn rain model (2 years of hourly data for 12 cities, held-out ROC AUC 0.81) behind a quality gate, live data from WeatherAPI.com, TTL cache, per-IP rate limit, /health and Prometheus /metrics, and 105 offline tests. GitHub Actions lints, tests, builds a multi-stage non-root Docker image, scans it with Trivy, pushes it to GHCR and deploys to Render; a weekly workflow retrains the model.",
   /** Extra lines shown as a list under the description. */
