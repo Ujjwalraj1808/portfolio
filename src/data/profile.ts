@@ -127,6 +127,20 @@ export const experience = [
 /** Pull requests merged into other people's projects. Add only merged ones. */
 export const openSource = [
   {
+    repo: "Trendyol/kafka-konsumer",
+    number: 216,
+    url: "https://github.com/Trendyol/kafka-konsumer/pull/216",
+    summary: "Cancels the old integration-test run when a new commit is pushed to a pull request.",
+    detail: "Approved and merged in December 2026. WorkflowTrim found and produced the change.",
+  },
+  {
+    repo: "maboloshi/github-chinese",
+    number: 884,
+    url: "https://github.com/maboloshi/github-chinese/pull/884",
+    summary: "Stopped the browser extension from being built twice for the same commit.",
+    detail: "Merged in December 2026. WorkflowTrim found and produced the change.",
+  },
+  {
     repo: "OpenAPITools/openapi-generator",
     number: 26082,
     url: "https://github.com/OpenAPITools/openapi-generator/pull/26082",
