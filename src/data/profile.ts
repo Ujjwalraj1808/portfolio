@@ -48,7 +48,7 @@ export const hero = {
 
 export const about = {
   paragraphs: [
-    "MCA student at Galgotias University (2025–2027) and student researcher in CI/CD and DevOps. I build GitHub Actions pipelines (lint → test → Docker build → Trivy scan → GHCR → deploy), containerise services with multi-stage non-root Docker images, deploy them to Kubernetes with Helm and Argo CD, provision AWS with Terraform, and monitor services with Prometheus and Grafana. I wrote WorkflowTrim, an open-source tool archived on Zenodo that finds and safely repairs wasted compute in GitHub Actions workflows, and DevOps Copilot, a RAG assistant over DevOps documentation. I also completed the Google AI-ML Virtual Internship. Based in Noida, India.",
+    "MCA student at Galgotias University (2025–2027) and student researcher in CI/CD and DevOps. I build GitHub Actions pipelines (lint → test → Docker build → Trivy scan → GHCR → deploy), containerise services with multi-stage non-root Docker images, deploy them to Kubernetes with Helm and Argo CD, provision AWS with Terraform, and monitor services with Prometheus and Grafana. I wrote WorkflowTrim, an open-source tool archived on Zenodo that finds and fixes wasted compute in GitHub Actions workflows, and DevOps Copilot, a RAG assistant over DevOps documentation. I also completed the Google AI-ML Virtual Internship. Based in Noida, India.",
   ],
 };
 
@@ -158,12 +158,28 @@ export const workflowtrim = {
   name: "WorkflowTrim",
   slug: "workflowtrim",
   /** Short line and figures for the home page; the full text is on the case-study page. */
-  short: "Finds and safely repairs wasted compute in GitHub Actions workflows: detects 8 smells, auto-repairs 6.",
+  short: "Finds and fixes wasted compute in GitHub Actions workflows.",
   /** The hero's headline result, then three supporting figures. */
   headline: { value: "99.8%", text: "of 817 repositories had at least one resource-waste smell." },
+  /** Three figures under the hero headline. */
+  heroMetrics: [
+    { value: "6 of 8", label: "waste patterns it can fix automatically" },
+    { value: "0.80 / 0.99", label: "precision / recall: 80% of its flags were real, and it caught 99% of the real ones (two human reviewers)" },
+    { value: "1.12%", label: "of job minutes: what the timeout and cancellation fixes would save on 20 repositories" },
+  ],
+  /** Three figures on the home page card. */
+  cardMetrics: [
+    { value: "817", label: "open-source repositories studied" },
+    { value: "6 of 8", label: "waste patterns fixed automatically" },
+    { value: "1.12%", label: "of job minutes would be saved on 20 repositories" },
+  ],
+  /** All figures for the case study, each with the version it belongs to. */
   metrics: [
+    { value: "99.8%", label: "of 817 repositories had at least one pattern (study, v1.0)" },
+    { value: "0.80 / 0.99", label: "precision / recall against two human reviewers (study, v1.0)" },
+    { value: "1.12%", label: "of job minutes: saving from S1 + S2 fixes on 20 repositories (study, v1.0)" },
+    { value: "83.3%", label: "100 of 120 sampled fixes judged correct (manual review of repair v0.8)" },
     { value: "18,002", label: "repairs on a 9,128-file snapshot (repair v0.12)" },
-    { value: "0.80 / 0.99", label: "detector precision / recall against two human annotators" },
     { value: "364", label: "tests, 95% coverage (v1.4, public dev branch)" },
   ],
   media: [
@@ -176,9 +192,9 @@ export const workflowtrim = {
   doiUrl: "https://doi.org/10.5281/zenodo.23417009",
   license: "MIT",
   repoUrl: "https://github.com/Ujjwalraj1808/workflowtrim",
-  summary: "Automated detection and repair of resource-waste smells in GitHub Actions workflows.",
+  summary: "Finds and fixes wasted compute in GitHub Actions workflows, and runs safety checks on every automatic fix.",
   /** Shown as a highlighted line on the card. Hidden when empty. */
-  keyFinding: "99.8% of 817 repositories had at least one resource-waste smell.",
+  keyFinding: "99.8% of 817 repositories had at least one resource-waste smell, but the measured saving was small: 1.12% of job minutes on 20 repositories (S1 + S2 repairs).",
   bullets: [
     "Detects 8 smells (S1–S8): missing job timeout, no PR run cancellation, missing dependency cache, no path filtering, unguarded scheduled runs on forks, duplicate push/pull_request triggers, unnecessary full clone, over-long artifact retention.",
     "Auto-repairs 6 (S1, S2, S3, S5, S6, S8). S4 and S7 are detect-only.",
@@ -187,7 +203,7 @@ export const workflowtrim = {
     "S1 timeout derived from run history: max(10, ceil(1.5 × P95 of successful jobs)), requires at least 20 jobs.",
     "S2 concurrency cancels only pull_request runs.",
     "S3 cache input chosen from the install command (npm ci → npm, pip -r file → pip, etc.); skipped when unsafe.",
-    "Study (paper results, v1.0): 817 repositories, 8,945 workflow files. 99.8% of repositories had at least one smell. Detector precision 0.80, recall 0.99 against two human annotators. Manual review: 100 of 120 repairs correct (83.3%). On the run history of 20 repositories, S1+S2 repairs would save 1.12% of job minutes.",
+    "Study (paper results, v1.0): 817 repositories, 8,945 workflow files. 99.8% of repositories had at least one smell. Detector precision 0.80 (80% of what it flagged was real) and recall 0.99 (it found 99% of the real cases) against two human annotators. Manual review of 120 sampled repairs made by repair v0.8: 100 correct, 11 incorrect, 9 unsure. That 83.3% applies to repair v0.8 only. On the run history of 20 repositories, S1+S2 repairs would save 1.12% of job minutes.",
     "Latest code (repair v0.12): 18,002 repairs on a 9,128-file snapshot; all 7,609 fully repaired files pass every automatic check.",
     "207 tests passing on the released code (pytest); CLI with JSON output and diffs, and a Streamlit web UI with a live demo at workflowtrim.streamlit.app.",
     "In development (v1.4, public dev branch): Docker image, GitHub Action, pre-commit hook, SARIF output for GitHub code scanning, draft pull requests with checked fixes, security rules, and experimental GitLab CI and Jenkins support; 364 tests, 95% coverage, CI on Python 3.10–3.13 and Windows.",

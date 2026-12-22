@@ -32,12 +32,13 @@ import Metrics from "./Metrics.astro";
 
   <div class="card min-w-0">
     <p class="text-sm font-bold text-accent">{wt.name} · research result</p>
+    <p class="mt-1 font-semibold">{wt.short}</p>
     <p class="mt-2">
       <span class="block text-5xl font-bold tracking-tight">{wt.headline.value}</span>
       <span class="mt-1 block text-lg leading-snug font-semibold">{wt.headline.text}</span>
     </p>
     <div class="mt-4">
-      <Metrics items={wt.metrics} />
+      <Metrics items={wt.heroMetrics} />
     </div>
     <a href={`/projects/${wt.slug}`} class="link mt-2">Read the case study <span aria-hidden="true">→</span></a>
   </div>
