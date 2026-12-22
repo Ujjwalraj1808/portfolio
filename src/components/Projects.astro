@@ -2,25 +2,41 @@
 import { chatbotProject } from "../data/profile";
 import { projects } from "../lib/projects";
 import Section from "./Section.astro";
-import ProjectBody from "./ProjectBody.astro";
+import Metrics from "./Metrics.astro";
+import Tags from "./Tags.astro";
 import LinkButtons from "./LinkButtons.astro";
 ---
 
 <Section id="projects" heading="Projects">
   <div class="grid gap-5">
     {
-      projects.map((p) => (
-        <article class="card min-w-0" aria-labelledby={`${p.slug}-heading`}>
-          <h3 id={`${p.slug}-heading`} class="text-2xl font-bold tracking-tight">
-            {p.name}
-          </h3>
-          <ProjectBody project={p}>
-            <a href={`/projects/${p.slug}`} class="link">
-              Open as a page <span class="sr-only">: {p.name}</span> <span aria-hidden="true">→</span>
-            </a>
-          </ProjectBody>
-        </article>
-      ))
+      projects.map((p) => {
+        const image = p.media.find((m) => m.src);
+        return (
+          <article class="card min-w-0" aria-labelledby={`${p.slug}-heading`}>
+            <h3 id={`${p.slug}-heading`} class="text-2xl font-bold tracking-tight">
+              {p.name}
+            </h3>
+            <p class="mt-1 max-w-3xl">{p.short}</p>
+            <div class:list={["mt-4 grid items-start gap-4", image && "md:grid-cols-[1.2fr_1fr]"]}>
+              <div class="min-w-0">
+                <Metrics items={p.cardMetrics ?? p.metrics} />
+                <Tags items={p.stack} />
+              </div>
+              {image && (
+                <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" class="h-auto w-full rounded-xl border border-border" />
+              )}
+            </div>
+            <div class="mt-3 flex flex-wrap items-center gap-x-6">
+              <a href={`/projects/${p.slug}`} class="link">
+                Read the case study <span class="sr-only">: {p.name}</span> <span aria-hidden="true">→</span>
+              </a>
+              <LinkButtons links={p.links} />
+            </div>
+            {p.demoNote && p.links.some(([label]) => label === "Live") && <p class="text-xs text-muted">{p.demoNote}</p>}
+          </article>
+        );
+      })
     }
     {
       chatbotProject.repoUrl && (

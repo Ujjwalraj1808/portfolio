@@ -164,7 +164,7 @@ export const workflowtrim = {
   /** Three figures under the hero headline. */
   heroMetrics: [
     { value: "6 of 8", label: "waste patterns it can fix automatically" },
-    { value: "0.80 / 0.99", label: "precision / recall: 80% of its flags were real, and it caught 99% of the real ones (two human reviewers)" },
+    { value: "0.80 / 0.99", label: "precision / recall: 80% of its flags were real; it found 99% of real cases" },
     { value: "1.12%", label: "of job minutes: what the timeout and cancellation fixes would save on 20 repositories" },
   ],
   /** Three figures on the home page card. */
@@ -187,6 +187,8 @@ export const workflowtrim = {
     { kind: "screenshot" as const, src: "/media/workflowtrim-demo.webp", alt: "WorkflowTrim web demo listing the findings for a public repository", caption: "Web demo run on the public repository fastify/fastify", width: 1440, height: 900 },
   ],
   subtitle: "Research project, Galgotias University · 2026 – Present",
+  stack: ["Python", "GitHub Actions", "YAML", "actionlint", "Streamlit", "pytest"],
+  demoNote: "The web demo at workflowtrim.streamlit.app is on free hosting and sleeps when idle. If you see a sleep screen, press its wake button and give it a moment.",
   status: "Latest release v1.2 (paper results from v1.0); current code: repair v0.12",
   doi: "10.5281/zenodo.23417009",
   doiUrl: "https://doi.org/10.5281/zenodo.23417009",
@@ -256,14 +258,15 @@ export const workflowtrim = {
 export const weatherApp = {
   name: "AI Weather Forecast App",
   slug: "ai-weather-forecast-app",
-  short: "FastAPI rain-prediction service, deployed with Docker, Kubernetes, Terraform and GitHub Actions.",
+  short: "A weather app that estimates tomorrow's chance of rain, with automated testing, deployment and monitoring.",
+  stack: ["FastAPI", "Scikit-learn", "Docker", "Kubernetes", "Terraform", "AWS", "Prometheus"],
+  demoNote: "The live demo is on free hosting and sleeps when idle. The first load can take about a minute. If you see “Too Many Requests”, wait and reload.",
   metrics: [
     { value: "41 s", label: "to roll back a broken release by git revert (Argo CD drill on kind)" },
     { value: "138 s", label: "to a healthy app after terraform apply on AWS" },
     { value: "105", label: "offline tests" },
   ],
   media: [
-    slot("architecture diagram"),
     { kind: "screenshot" as const, src: "/media/weather-noida.webp", alt: "Weather app showing the forecast and rain estimate for Noida", caption: "The live app showing Noida", width: 1440, height: 900 },
     { kind: "screenshot" as const, src: "/media/weather-grafana-drill.webp", alt: "Grafana dashboard with the 5xx error ratio at 100% and the HighErrorRate alert firing", caption: "Grafana during a failure drill on Docker Compose: HighErrorRate firing", width: 1440, height: 680 },
   ],
@@ -288,7 +291,8 @@ export const weatherApp = {
 export const devopsCopilot = {
   name: "DevOps Copilot",
   slug: "devops-copilot",
-  short: "RAG assistant over the official GitHub Actions and Docker docs with verified citations; reviews CI workflows.",
+  short: "Answers GitHub Actions and Docker questions from the official docs, and reviews CI workflows.",
+  stack: ["FastAPI", "RAG", "Gemini", "ChromaDB", "Docker"],
   metrics: [
     { value: "497", label: "official doc pages, 2,221 chunks" },
     { value: "263", label: "tests, 87.9% coverage" },
@@ -313,12 +317,13 @@ export const devopsCopilot = {
 export const portfolioProject = {
   name: "Personal Portfolio Website",
   slug: "portfolio",
-  short: "This site: Astro + Tailwind on Cloudflare Pages with a serverless Gemini assistant.",
+  short: "This website, with an AI assistant that answers questions about my work.",
+  stack: ["Astro", "Tailwind", "Cloudflare Pages", "GitHub Actions"],
   metrics: [
     { value: "4", label: "GitHub Actions workflows" },
     { value: "0", label: "findings from my own WorkflowTrim checks" },
   ],
-  media: [slot("screenshot")],
+  media: [{ kind: "screenshot" as const, src: "/media/portfolio-home.webp", alt: "Home page of this portfolio site", caption: "The home page of this site", width: 1440, height: 900 }],
   /** Fill in once the repo exists; the Repo button is hidden while empty. */
   repoUrl: "https://github.com/Ujjwalraj1808/portfolio",
   description:
