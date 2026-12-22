@@ -9,8 +9,10 @@ interface Props {
   title?: string;
   description?: string;
   path?: string;
+  /** For pages that search engines should skip (the 404 page). */
+  noindex?: boolean;
 }
-const { title = site.title, description = site.description, path = "" } = Astro.props;
+const { title = site.title, description = site.description, path = "", noindex = false } = Astro.props;
 const pageUrl = path ? new URL(path, site.url).href : site.url;
 
 const ogImage = new URL("/og.png", site.url).href;
@@ -34,7 +36,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={pageUrl} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
