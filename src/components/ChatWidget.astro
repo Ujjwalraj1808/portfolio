@@ -10,7 +10,7 @@ import { hero } from "../data/profile";
     aria-labelledby="chat-title"
   >
     <header class="flex items-center justify-between border-b border-border px-4 py-2.5">
-      <h2 id="chat-title" class="text-sm font-bold"><span class="text-accent">?</span> Ask about {hero.name.split(" ")[0]}</h2>
+      <h2 id="chat-title" class="text-sm font-bold">Ask about {hero.name.split(" ")[0]}</h2>
       <button id="chat-close" type="button" class="min-h-11 px-2 text-xs text-muted hover:text-fg" aria-label="Close chat">
         close
       </button>
@@ -104,6 +104,11 @@ import { hero } from "../data/profile";
     add(message, "you");
     input.value = "";
     submit.disabled = true;
+    const waiting = document.createElement("p");
+    waiting.className = "text-muted italic motion-safe:animate-pulse";
+    waiting.textContent = "Thinking…";
+    log.appendChild(waiting);
+    log.scrollTop = log.scrollHeight;
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
@@ -116,6 +121,7 @@ import { hero } from "../data/profile";
     } catch {
       add("Network error. Please try again.", "error");
     } finally {
+      waiting.remove();
       submit.disabled = false;
       input.focus();
     }
