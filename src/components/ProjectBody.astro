@@ -1,5 +1,5 @@
 ---
-/** Everything about one project; used by the home page card and the project page. */
+/** Everything about one project, for its case-study page. */
 import { workflowtrim as wt, weatherApp, devopsCopilot, portfolioProject } from "../data/profile";
 import type { Project } from "../lib/projects";
 import Metrics from "./Metrics.astro";
@@ -7,6 +7,7 @@ import Diff from "./Diff.astro";
 import Media from "./Media.astro";
 import Tags from "./Tags.astro";
 import LinkButtons from "./LinkButtons.astro";
+import WeatherArchitecture from "./WeatherArchitecture.astro";
 
 interface Props {
   project: Project;
@@ -38,24 +39,22 @@ const { overview, details } = full[p.slug]!;
   <Metrics items={p.metrics} />
 </div>
 
-<Media items={p.media} />
-
 {
-  p.slug === weatherApp.slug && (
-    <ol class="mt-5 flex flex-wrap items-center gap-y-2 text-xs font-semibold" aria-label="CI/CD pipeline">
-      {weatherApp.pipeline.map((stage, i) => (
-        <li class="flex items-center">
-          <span class="rounded-lg bg-chip px-2.5 py-1">{stage}</span>
-          {i < weatherApp.pipeline.length - 1 && (
-            <span class="px-1.5 text-accent" aria-hidden="true">
-              →
-            </span>
-          )}
-        </li>
-      ))}
-    </ol>
+  p.demo && (
+    <details class="mt-5">
+      <summary class="link cursor-pointer">Watch a short demo</summary>
+      <figure class="mt-2">
+        {/* In a closed <details> so nothing moves until the reader asks for it, and closing hides it again. */}
+        <img src={p.demo.src} alt={p.demo.alt} width={p.demo.width} height={p.demo.height} loading="lazy" decoding="async" class="h-auto w-full rounded-xl border border-border" />
+        <figcaption class="mt-1 text-xs text-muted">{p.demo.caption}</figcaption>
+      </figure>
+    </details>
   )
 }
+
+<Media items={p.media} />
+
+{p.slug === weatherApp.slug && <WeatherArchitecture />}
 
 {
   details.length > 0 && (
@@ -95,11 +94,7 @@ const { overview, details } = full[p.slug]!;
 }
 
 <Tags items={p.tags} />
-{
-  p.slug === weatherApp.slug && weatherApp.liveUrl && (
-    <p class="mt-3 text-xs text-muted">The live demo is on free hosting, so the first load can take about 30 seconds.</p>
-  )
-}
+{p.demoNote && <p class="mt-3 text-xs text-muted">{p.demoNote}</p>}
 <div class="mt-3 flex flex-wrap gap-x-6">
   <LinkButtons links={p.links} />
   <slot />

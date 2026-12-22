@@ -6,6 +6,14 @@ export interface Project {
   name: string;
   short: string;
   metrics: { value: string; label: string }[];
+  /** Figures for the home page card; `metrics` is used when absent. */
+  cardMetrics?: { value: string; label: string }[];
+  /** Short technology list for the home page card. */
+  stack: string[];
+  /** Note about a free-hosted demo that may need waking. */
+  demoNote?: string;
+  /** Short recording of the project, shown on its case-study page when opened. */
+  demo?: { src: string; alt: string; caption: string; width: number; height: number };
   media: Media[];
   tags: string[];
   links: [string, string][];

@@ -33,9 +33,16 @@ jobs:
 
       - run: npm ci
 
+      # Same checks as ci.yml, so a direct push to main cannot ship untested.
+      - run: npm run lint
+
+      - run: npm test
+
       - run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - run: npm run check:links
 
       - name: Deploy to Cloudflare Pages
         run: npx wrangler pages deploy dist --project-name=portfolio --branch=main

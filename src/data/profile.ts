@@ -48,7 +48,7 @@ export const hero = {
 
 export const about = {
   paragraphs: [
-    "MCA student at Galgotias University (2025–2027) and student researcher in CI/CD and DevOps. I build GitHub Actions pipelines (lint → test → Docker build → Trivy scan → GHCR → deploy), containerise services with multi-stage non-root Docker images, deploy them to Kubernetes with Helm and Argo CD, provision AWS with Terraform, and monitor services with Prometheus and Grafana. I wrote WorkflowTrim, an open-source tool archived on Zenodo that finds and safely repairs wasted compute in GitHub Actions workflows, and DevOps Copilot, a RAG assistant over DevOps documentation. I also completed the Google AI-ML Virtual Internship. Based in Noida, India.",
+    "MCA student at Galgotias University (2025–2027) and student researcher in CI/CD and DevOps. I build GitHub Actions pipelines (lint → test → Docker build → Trivy scan → GHCR → deploy), containerise services with multi-stage non-root Docker images, deploy them to Kubernetes with Helm and Argo CD, provision AWS with Terraform, and monitor services with Prometheus and Grafana. I wrote WorkflowTrim, an open-source tool archived on Zenodo that finds and fixes wasted compute in GitHub Actions workflows, and DevOps Copilot, a RAG assistant over DevOps documentation. I also completed the Google AI-ML Virtual Internship. Based in Noida, India.",
   ],
 };
 
@@ -114,16 +114,38 @@ export const experience = [
     ],
   },
   {
-    role: "Google AI-ML Virtual Intern",
-    org: "AICTE – EduSkills Virtual Internship Program",
+    role: "Google AI-ML Virtual Internship (AICTE–EduSkills program)",
+    org: "AICTE – EduSkills Virtual Internship Program (online)",
     period: "June 2026 – August 2026",
     bullets: [
       "Built and trained neural networks using TensorFlow, including CNNs for image recognition and classification.",
       "Implemented object detection models using TensorFlow Lite and Model Maker.",
-      "Integrated pretrained object detection models into mobile application workflows.",
-      "Built a product image search feature using on-device object detection for static images and live camera feeds.",
-      "Trained custom image classification models and integrated them into application workflows.",
     ],
+  },
+];
+
+/** Pull requests merged into other people's projects. Add only merged ones. */
+export const openSource = [
+  {
+    repo: "Trendyol/kafka-konsumer",
+    number: 216,
+    url: "https://github.com/Trendyol/kafka-konsumer/pull/216",
+    summary: "Cancels the old integration-test run when a new commit is pushed to a pull request.",
+    detail: "Approved and merged in December 2026. WorkflowTrim found and produced the change.",
+  },
+  {
+    repo: "maboloshi/github-chinese",
+    number: 884,
+    url: "https://github.com/maboloshi/github-chinese/pull/884",
+    summary: "Stopped the browser extension from being built twice for the same commit.",
+    detail: "Merged in December 2026. WorkflowTrim found and produced the change.",
+  },
+  {
+    repo: "OpenAPITools/openapi-generator",
+    number: 26082,
+    url: "https://github.com/OpenAPITools/openapi-generator/pull/26082",
+    summary: "Stopped a Java Dubbo sample workflow from running twice per commit.",
+    detail: "Merged in December 2026. WorkflowTrim found and produced the change.",
   },
 ];
 
@@ -150,12 +172,28 @@ export const workflowtrim = {
   name: "WorkflowTrim",
   slug: "workflowtrim",
   /** Short line and figures for the home page; the full text is on the case-study page. */
-  short: "Finds and safely repairs wasted compute in GitHub Actions workflows: detects 8 smells, auto-repairs 6.",
+  short: "Finds and fixes wasted compute in GitHub Actions workflows.",
   /** The hero's headline result, then three supporting figures. */
   headline: { value: "99.8%", text: "of 817 repositories had at least one resource-waste smell." },
+  /** Three figures under the hero headline. */
+  heroMetrics: [
+    { value: "6 of 8", label: "waste patterns it can fix automatically" },
+    { value: "0.80 / 0.99", label: "precision / recall: 80% of its flags were real; it found 99% of real cases" },
+    { value: "1.12%", label: "of job minutes: what the timeout and cancellation fixes would save on 20 repositories" },
+  ],
+  /** Three figures on the home page card. */
+  cardMetrics: [
+    { value: "817", label: "open-source repositories studied" },
+    { value: "6 of 8", label: "waste patterns fixed automatically" },
+    { value: "1.12%", label: "of job minutes would be saved on 20 repositories" },
+  ],
+  /** All figures for the case study, each with the version it belongs to. */
   metrics: [
+    { value: "99.8%", label: "of 817 repositories had at least one pattern (study, v1.0)" },
+    { value: "0.80 / 0.99", label: "precision / recall against two human reviewers (study, v1.0)" },
+    { value: "1.12%", label: "of job minutes: saving from S1 + S2 fixes on 20 repositories (study, v1.0)" },
+    { value: "83.3%", label: "100 of 120 sampled fixes judged correct (manual review of repair v0.8)" },
     { value: "18,002", label: "repairs on a 9,128-file snapshot (repair v0.12)" },
-    { value: "0.80 / 0.99", label: "detector precision / recall against two human annotators" },
     { value: "364", label: "tests, 95% coverage (v1.4, public dev branch)" },
   ],
   media: [
@@ -163,14 +201,17 @@ export const workflowtrim = {
     { kind: "screenshot" as const, src: "/media/workflowtrim-demo.webp", alt: "WorkflowTrim web demo listing the findings for a public repository", caption: "Web demo run on the public repository fastify/fastify", width: 1440, height: 900 },
   ],
   subtitle: "Research project, Galgotias University · 2026 – Present",
+  demo: { src: "/media/workflowtrim-analyze-demo.webp", alt: "Animation: typing fastify/fastify into the WorkflowTrim web demo, pressing Analyze and scrolling through the findings", caption: "12-second recording of the web demo, December 2026", width: 960, height: 600 },
+  stack: ["Python", "GitHub Actions", "YAML", "actionlint", "Streamlit", "pytest"],
+  demoNote: "The web demo at workflowtrim.streamlit.app is on free hosting and sleeps when idle. If you see a sleep screen, press its wake button and give it a moment.",
   status: "Latest release v1.2 (paper results from v1.0); current code: repair v0.12",
   doi: "10.5281/zenodo.23417009",
   doiUrl: "https://doi.org/10.5281/zenodo.23417009",
   license: "MIT",
   repoUrl: "https://github.com/Ujjwalraj1808/workflowtrim",
-  summary: "Automated detection and repair of resource-waste smells in GitHub Actions workflows.",
+  summary: "Finds and fixes wasted compute in GitHub Actions workflows, and runs safety checks on every automatic fix.",
   /** Shown as a highlighted line on the card. Hidden when empty. */
-  keyFinding: "99.8% of 817 repositories had at least one resource-waste smell.",
+  keyFinding: "99.8% of 817 repositories had at least one resource-waste smell, but the measured saving was small: 1.12% of job minutes on 20 repositories (S1 + S2 repairs).",
   bullets: [
     "Detects 8 smells (S1–S8): missing job timeout, no PR run cancellation, missing dependency cache, no path filtering, unguarded scheduled runs on forks, duplicate push/pull_request triggers, unnecessary full clone, over-long artifact retention.",
     "Auto-repairs 6 (S1, S2, S3, S5, S6, S8). S4 and S7 are detect-only.",
@@ -179,7 +220,7 @@ export const workflowtrim = {
     "S1 timeout derived from run history: max(10, ceil(1.5 × P95 of successful jobs)), requires at least 20 jobs.",
     "S2 concurrency cancels only pull_request runs.",
     "S3 cache input chosen from the install command (npm ci → npm, pip -r file → pip, etc.); skipped when unsafe.",
-    "Study (paper results, v1.0): 817 repositories, 8,945 workflow files. 99.8% of repositories had at least one smell. Detector precision 0.80, recall 0.99 against two human annotators. Manual review: 100 of 120 repairs correct (83.3%). On the run history of 20 repositories, S1+S2 repairs would save 1.12% of job minutes.",
+    "Study (paper results, v1.0): 817 repositories, 8,945 workflow files. 99.8% of repositories had at least one smell. Detector precision 0.80 (80% of what it flagged was real) and recall 0.99 (it found 99% of the real cases) against two human annotators. Manual review of 120 sampled repairs made by repair v0.8: 100 correct, 11 incorrect, 9 unsure. That 83.3% applies to repair v0.8 only. On the run history of 20 repositories, S1+S2 repairs would save 1.12% of job minutes.",
     "Latest code (repair v0.12): 18,002 repairs on a 9,128-file snapshot; all 7,609 fully repaired files pass every automatic check.",
     "207 tests passing on the released code (pytest); CLI with JSON output and diffs, and a Streamlit web UI with a live demo at workflowtrim.streamlit.app.",
     "In development (v1.4, public dev branch): Docker image, GitHub Action, pre-commit hook, SARIF output for GitHub code scanning, draft pull requests with checked fixes, security rules, and experimental GitLab CI and Jenkins support; 364 tests, 95% coverage, CI on Python 3.10–3.13 and Windows.",
@@ -232,20 +273,22 @@ export const workflowtrim = {
 export const weatherApp = {
   name: "AI Weather Forecast App",
   slug: "ai-weather-forecast-app",
-  short: "FastAPI rain-prediction service, deployed with Docker, Kubernetes, Terraform and GitHub Actions.",
+  short: "A weather app that estimates tomorrow's chance of rain, with automated testing, deployment and monitoring.",
+  stack: ["FastAPI", "Scikit-learn", "Docker", "Kubernetes", "Terraform", "AWS", "Prometheus"],
+  demoNote: "The live demo is on free hosting and sleeps when idle. The first load can take about a minute. If you see “Too Many Requests”, wait and reload.",
   metrics: [
     { value: "41 s", label: "to roll back a broken release by git revert (Argo CD drill on kind)" },
     { value: "138 s", label: "to a healthy app after terraform apply on AWS" },
     { value: "105", label: "offline tests" },
   ],
   media: [
-    slot("architecture diagram"),
     { kind: "screenshot" as const, src: "/media/weather-noida.webp", alt: "Weather app showing the forecast and rain estimate for Noida", caption: "The live app showing Noida", width: 1440, height: 900 },
     { kind: "screenshot" as const, src: "/media/weather-grafana-drill.webp", alt: "Grafana dashboard with the 5xx error ratio at 100% and the HighErrorRate alert firing", caption: "Grafana during a failure drill on Docker Compose: HighErrorRate firing", width: 1440, height: 680 },
   ],
   repoUrl: "https://github.com/Ujjwalraj1808/AI-Weather-Forecast-App",
   /** Shown as a "Live" button only when non-empty. */
   liveUrl: "https://ai-weather-forecast-app.onrender.com",
+  demo: { src: "/media/weather-search-demo.webp", alt: "Animation: searching for Noida in the weather app, then scrolling through the forecast and the rain estimate", caption: "10-second recording of the live app, December 2026", width: 960, height: 600 },
   description:
     "FastAPI weather service with a scikit-learn rain model (2 years of hourly data for 12 cities, held-out ROC AUC 0.81) behind a quality gate, live data from WeatherAPI.com, TTL cache, per-IP rate limit, /health and Prometheus /metrics, and 105 offline tests. GitHub Actions lints, tests, builds a multi-stage non-root Docker image, scans it with Trivy, pushes it to GHCR and deploys to Render; a weekly workflow retrains the model.",
   /** Extra lines shown as a list under the description. */
@@ -264,7 +307,8 @@ export const weatherApp = {
 export const devopsCopilot = {
   name: "DevOps Copilot",
   slug: "devops-copilot",
-  short: "RAG assistant over the official GitHub Actions and Docker docs with verified citations; reviews CI workflows.",
+  short: "Answers GitHub Actions and Docker questions from the official docs, and reviews CI workflows.",
+  stack: ["FastAPI", "RAG", "Gemini", "ChromaDB", "Docker"],
   metrics: [
     { value: "497", label: "official doc pages, 2,221 chunks" },
     { value: "263", label: "tests, 87.9% coverage" },
@@ -289,16 +333,17 @@ export const devopsCopilot = {
 export const portfolioProject = {
   name: "Personal Portfolio Website",
   slug: "portfolio",
-  short: "This site: Astro + Tailwind on Cloudflare Pages with a serverless Gemini assistant.",
+  short: "This website, with an AI assistant that answers questions about my work.",
+  stack: ["Astro", "Tailwind", "Cloudflare Pages", "GitHub Actions"],
   metrics: [
     { value: "4", label: "GitHub Actions workflows" },
     { value: "0", label: "findings from my own WorkflowTrim checks" },
   ],
-  media: [slot("screenshot")],
+  media: [{ kind: "screenshot" as const, src: "/media/portfolio-home.webp", alt: "Home page of this portfolio site", caption: "The home page of this site", width: 1440, height: 900 }],
   /** Fill in once the repo exists; the Repo button is hidden while empty. */
   repoUrl: "https://github.com/Ujjwalraj1808/portfolio",
   description:
-    "This site. Astro + Tailwind on Cloudflare Pages with 4 GitHub Actions workflows (PR checks, deploy, daily rebuild, WorkflowTrim check) gated by lint, link-check and Lighthouse CI; a serverless Gemini assistant on Pages Functions with Workers KV rate limiting; its workflows pass my own WorkflowTrim checks with 0 findings.",
+    "This site. Astro + Tailwind on Cloudflare Pages with 4 GitHub Actions workflows (PR checks, deploy, daily rebuild, WorkflowTrim check), with lint, tests and link checks before every deploy and Lighthouse CI on pull requests; a serverless Gemini assistant on Pages Functions with Workers KV rate limiting; its workflows pass my own WorkflowTrim checks with 0 findings.",
   tags: ["Astro", "Tailwind", "Cloudflare Pages", "Workers KV", "Gemini API", "GitHub Actions", "Docker"],
 };
 
